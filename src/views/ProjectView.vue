@@ -6,6 +6,7 @@ import { fallbackProjects } from '@/content/projects'
 import type { ProjectDetail } from '@/services/contentApi'
 import { fetchProject } from '@/services/contentApi'
 import { renderMarkdown } from '@/utils/markdown'
+import { formatDisplayUrl } from '@/utils/url'
 
 const route = useRoute()
 const project = ref<ProjectDetail>()
@@ -23,7 +24,7 @@ const projectLabels = computed(() => {
 const websiteLabel = computed(() => {
   if (!project.value?.websiteUrl) return undefined
 
-  return project.value.websiteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  return formatDisplayUrl(project.value.websiteUrl)
 })
 
 const renderedContent = computed(() => renderMarkdown(project.value?.content))

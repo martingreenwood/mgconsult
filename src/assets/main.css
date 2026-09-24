@@ -673,7 +673,7 @@ p {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 3ch;
 }
 
@@ -1154,6 +1154,7 @@ p {
 .project-detail-meta > div {
   display: grid;
   gap: var(--space-xs);
+  min-width: 0;
   min-height: 9rem;
   align-content: center;
   padding: var(--space-lg);
@@ -1172,6 +1173,9 @@ p {
 }
 
 .project-detail-meta a {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-color: var(--primary);
   text-decoration-thickness: 2px;
@@ -2129,6 +2133,70 @@ p {
   letter-spacing: 0.11em;
 }
 
+.service-plans {
+  border-top: 1px solid var(--line-soft);
+}
+
+.service-plans__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  max-width: 78rem;
+  margin: 0 auto;
+}
+
+.service-plan-card {
+  display: grid;
+  gap: var(--space-2xl);
+  align-content: start;
+  min-height: 100%;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: clamp(var(--space-xl), 4vw, var(--space-4xl));
+}
+
+.service-plan-card--featured {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.service-plan-card--featured p,
+.service-plan-card--featured .eyebrow {
+  color: var(--paper);
+}
+
+.service-plan-card__header {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.service-plan-card__header > p:not(.eyebrow, .service-plan-card__price) {
+  color: var(--ink-soft);
+}
+
+.service-plan-card--featured .service-plan-card__header > p:not(.eyebrow, .service-plan-card__price),
+.service-plan-card--featured .service-plan-card__note,
+.service-plan-card--featured .service-work-list li {
+  color: oklch(88% 0.006 197.1);
+}
+
+.service-plan-card__price {
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 5vw, 5.6rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.service-plan-card__note {
+  border-top: 1px solid currentColor;
+  padding-top: var(--space-lg);
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+
 .service-note .about-section__copy {
   font-size: clamp(1.12rem, 1.7vw, 1.38rem);
 }
@@ -2544,6 +2612,7 @@ p {
   .contact-layout,
   .faq-layout,
   .service-detail__grid,
+  .service-plans__grid,
   .site-footer__cta,
   .site-footer__main {
     grid-template-columns: 1fr;

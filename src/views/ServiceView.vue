@@ -80,6 +80,46 @@ const emitContact = () => {
       </div>
     </section>
 
+    <section
+      v-if="service.plans"
+      v-reveal
+      class="section section--paper service-plans"
+      aria-labelledby="service-plans-title"
+    >
+      <div class="section-heading">
+        <p class="eyebrow">Hosting options</p>
+        <h2 id="service-plans-title">Two different levels of responsibility.</h2>
+      </div>
+
+      <div class="service-plans__grid">
+        <article
+          v-for="(plan, index) in service.plans"
+          :key="plan.name"
+          class="service-plan-card"
+          :class="{ 'service-plan-card--featured': index === 1 }"
+          :style="{ '--reveal-delay': `${index * 80}ms` }"
+          v-reveal
+        >
+          <div class="service-plan-card__header">
+            <p class="eyebrow">{{ plan.name }}</p>
+            <p class="service-plan-card__price">{{ plan.price }}</p>
+            <p>{{ plan.summary }}</p>
+          </div>
+
+          <ul class="service-work-list">
+            <li v-for="(item, itemIndex) in plan.includes" :key="item">
+              <span>{{ String(itemIndex + 1).padStart(2, '0') }}</span>
+              {{ item }}
+            </li>
+          </ul>
+
+          <p v-if="plan.note" class="service-plan-card__note">
+            {{ plan.note }}
+          </p>
+        </article>
+      </div>
+    </section>
+
     <section v-reveal class="about-section service-note" aria-labelledby="service-note-title">
       <div class="about-section__statement">
         <p class="eyebrow">How I approach it</p>

@@ -1,4 +1,5 @@
 import consultancyImage from '@/assets/img/digital.webp'
+import hostingImage from '@/assets/img/data-dashboards.webp'
 import integrationsImage from '@/assets/img/api-integration-card.webp'
 import websitesImage from '@/assets/img/web-app-development.webp'
 
@@ -15,6 +16,13 @@ export type Service = {
   outcomes: string[]
   work: string[]
   proof: string
+  plans?: {
+    name: string
+    price: string
+    summary: string
+    includes: string[]
+    note?: string
+  }[]
 }
 
 export const services: Service[] = [
@@ -69,6 +77,70 @@ export const services: Service[] = [
     ],
     proof:
       'The goal is not just a nicer homepage. It is a web platform that makes the business easier to understand and easier to operate.',
+  },
+  {
+    slug: 'website-hosting-and-care',
+    title: 'Website hosting and care',
+    shortTitle: 'Hosting & care',
+    image: hostingImage,
+    imageWidth: 1305,
+    imageHeight: 746,
+    summary:
+      'Managed hosting from £250/year, with an optional care plan for updates, testing and ongoing website health.',
+    intro:
+      'For organisations that want clear ownership after launch. Hosting keeps the site online, backed up and monitored. A care plan includes everything in hosting, then adds routine updates, testing and responsibility for fixing issues caused by those updates.',
+    tags: ['Hosting', 'Care plans', 'Monitoring'],
+    outcomes: [
+      'A clear difference between low-cost managed hosting and hands-on website maintenance',
+      'A calmer website setup with backups, SSL, monitoring and server management covered',
+      'A care option for clients who want updates tested and update-related issues fixed',
+    ],
+    work: [
+      'Managed hosting setup, SSL, backups and server management',
+      'Security patching and vulnerability-led plugin attention on the hosting plan',
+      'WordPress core, plugin and theme updates on the care plan',
+      'Testing, issue fixing, health checks and priority support for care clients',
+    ],
+    plans: [
+      {
+        name: 'Managed Hosting',
+        price: '£250/year',
+        summary:
+          'For clients who need reliable UK hosting and essential technical monitoring without routine maintenance work.',
+        includes: [
+          'UK hosting',
+          'SSL certificate',
+          'Daily backups',
+          'Wordfence monitoring',
+          'Security patches',
+          'Server management',
+          'Uptime monitoring',
+        ],
+        note:
+          'Routine plugin updates are not included. Plugin attention is limited to security vulnerabilities, which keeps the package lean.',
+      },
+      {
+        name: 'Website Care Plan',
+        price: '£600/year',
+        summary:
+          'Includes everything in Managed Hosting, plus active maintenance, testing and update-related fixes.',
+        includes: [
+          'Everything in Managed Hosting',
+          'WordPress core updates',
+          'Plugin updates',
+          'Theme updates',
+          'Testing after updates',
+          'Fixing issues caused by updates',
+          'Monthly health check',
+          'Priority support',
+          'Small content changes by agreement',
+        ],
+        note:
+          'The key difference: if an ACF update breaks a layout, the care plan includes fixing it.',
+      },
+    ],
+    proof:
+      'Hosting and maintenance are not the same thing. One keeps the site running; the other keeps it healthy.',
   },
   {
     slug: 'systems-and-integrations',
