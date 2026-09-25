@@ -59,6 +59,15 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  server: {
+    proxy: {
+      '/content-api': {
+        target: 'https://api.martingreenwood.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/content-api/, ''),
+      },
+    },
+  },
   build: {
     // Source maps for production debugging (set to false to disable)
     sourcemap: false,

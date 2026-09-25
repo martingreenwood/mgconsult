@@ -7,6 +7,8 @@ import { fetchContentCards } from '@/services/contentApi'
 const projects = ref<ContentCard[]>(fallbackProjects)
 const activeFilter = ref('All projects')
 
+const defaultFilter = 'All projects'
+
 const emitContact = () => {
   window.dispatchEvent(new CustomEvent('open-contact-modal'))
 }
@@ -16,13 +18,27 @@ const filters = computed(() => {
     .flatMap((project) => project.projectTypes ?? [])
     .filter((label): label is string => Boolean(label))
 
-  return ['All projects', ...Array.from(new Set(labels))]
+  const counts = labels.reduce((totals, label) => {
+    totals.set(label, (totals.get(label) ?? 0) + 1)
+    return totals
+  }, new Map<string, number>())
+
+  return [
+    { label: defaultFilter, count: projects.value.length },
+    ...Array.from(counts, ([label, count]) => ({ label, count }))
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
+  ]
 })
 
 const filteredProjects = computed(() => {
-  if (activeFilter.value === 'All projects') return projects.value
+  if (activeFilter.value === defaultFilter) return projects.value
 
   return projects.value.filter((project) => project.projectTypes?.includes(activeFilter.value))
+})
+
+const resultLabel = computed(() => {
+  const count = filteredProjects.value.length
+  return `${count} ${count === 1 ? 'project' : 'projects'}`
 })
 
 const projectLabels = (project: ContentCard) => {
@@ -60,18 +76,19 @@ onMounted(async () => {
           visible customer journey work properly.
         </p>
         <div class="project-filter-panel">
-          <p class="eyebrow">Filter projects</p>
-          <div class="project-filter" aria-label="Project filters">
-            <button
-              v-for="filter in filters"
-              :key="filter"
-              type="button"
-              :class="{ 'is-active': activeFilter === filter }"
-              @click="activeFilter = filter"
-            >
-              {{ filter }}
-            </button>
+          <div class="project-filter-panel__heading">
+            <p class="eyebrow">Filter projects</p>
+            <p class="project-filter-panel__result" aria-live="polite">{{ resultLabel }}</p>
           </div>
+
+          <label class="project-filter-select">
+            <span class="sr-only">Choose a project category</span>
+            <select v-model="activeFilter">
+              <option v-for="filter in filters" :key="filter.label" :value="filter.label">
+                {{ filter.label }} ({{ filter.count }})
+              </option>
+            </select>
+          </label>
         </div>
       </aside>
 
@@ -109,6 +126,14 @@ onMounted(async () => {
             <p>{{ project.intro }}</p>
           </div>
         </a>
+
+        <div v-if="filteredProjects.length === 0" class="project-index__empty" role="status">
+          <p class="eyebrow">No matches</p>
+          <h2>No projects in this category yet.</h2>
+          <button type="button" class="text-link" @click="activeFilter = defaultFilter">
+            Show all projects
+          </button>
+        </div>
       </div>
     </div>
   </section>

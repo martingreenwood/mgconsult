@@ -88,7 +88,8 @@ type StatamicAsset =
       data?: StatamicAsset
     }>
 
-const apiBase = (import.meta.env.VITE_CONTENT_API_BASE_URL as string | undefined) ?? 'https://api.martingreenwood.com'
+const apiBase = (import.meta.env.VITE_CONTENT_API_BASE_URL as string | undefined)
+  ?? (import.meta.env.DEV ? '/content-api' : 'https://api.martingreenwood.com')
 
 const endpoints = {
   projects: '/api/collections/projects/entries',

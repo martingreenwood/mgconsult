@@ -110,6 +110,16 @@ p {
   outline-offset: 4px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 .skip-to-content {
   position: absolute;
   left: var(--space-lg);
@@ -940,40 +950,68 @@ p {
   position: sticky;
   top: 7.5rem;
   display: grid;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   align-self: start;
+  border-top: 2px solid var(--ink);
+  padding-top: var(--space-lg);
 }
 
-.project-filter {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-sm);
+.project-filter-panel__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
 }
 
-.project-filter button {
-  width: fit-content;
-  border: 0;
+.project-filter-panel__result {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.project-filter-select {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.project-filter-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-lg);
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  background: var(--ink);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.project-filter-select select {
+  width: 100%;
+  min-height: 3.25rem;
+  appearance: none;
+  border: 1px solid var(--ink);
   border-radius: 4px;
   background: var(--paper);
   color: var(--ink);
   cursor: pointer;
-  padding: 0.4rem var(--space-md);
-  font-size: 0.78rem;
+  padding: 0.75rem 3rem 0.75rem var(--space-lg);
+  font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition:
-    background 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
+  letter-spacing: 0.04em;
 }
 
-.project-filter button:hover,
-.project-filter button.is-active {
-  background: var(--paper-soft);
-  color: var(--ink);
-  transform: translateY(-1px);
+.project-index__empty {
+  display: grid;
+  gap: var(--space-lg);
+  border-top: 2px solid var(--ink);
+  padding: var(--space-2xl) 0;
+}
+
+.project-index__empty h2 {
+  font-size: clamp(1.7rem, 3vw, 3rem);
 }
 
 .project-index__grid {
@@ -2830,10 +2868,6 @@ p {
   .insight-index-card img {
     aspect-ratio: 16 / 10;
     min-height: auto;
-  }
-
-  .project-filter {
-    justify-content: flex-start;
   }
 
   .service-card {
