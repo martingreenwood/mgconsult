@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import martinGreenwoodImage from '@/assets/img/martin-greenwood.webp'
+import martinGreenwoodImage from '@/assets/img/martin-illustration-comic.webp'
 
 const timeline = [
   {
@@ -48,7 +48,7 @@ const emitContact = () => {
     </div>
 
     <div class="about-page-portrait">
-      <img :src="martinGreenwoodImage" alt="Martin Greenwood" width="760" height="950" loading="eager" fetchpriority="high" decoding="async">
+      <img :src="martinGreenwoodImage" alt="Illustrated portrait of Martin Greenwood" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async">
     </div>
   </section>
 

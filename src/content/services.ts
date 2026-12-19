@@ -1,7 +1,8 @@
-import consultancyImage from '@/assets/img/digital.webp'
-import hostingImage from '@/assets/img/data-dashboards.webp'
-import integrationsImage from '@/assets/img/api-integration-card.webp'
-import websitesImage from '@/assets/img/web-app-development.webp'
+function serviceImage(name: string, imageAlt: string) {
+  const base = '/images/service-concepts/' + name
+  const image = base + '-1200.webp'
+  return { image, imageAlt, imageSrcset: base + '-600.webp 600w, ' + image + ' 1200w' }
+}
 
 export type Service = {
   slug: string
@@ -9,8 +10,8 @@ export type Service = {
   shortTitle: string
   summary: string
   image: string
-  imageWidth: number
-  imageHeight: number
+  imageSrcset: string
+  imageAlt: string
   intro: string
   tags: string[]
   outcomes: string[]
@@ -35,9 +36,7 @@ export const services: Service[] = [
     slug: 'digital-consultancy',
     title: 'Digital consultancy',
     shortTitle: 'Consultancy',
-    image: consultancyImage,
-    imageWidth: 740,
-    imageHeight: 740,
+    ...serviceImage('plan', 'Project plan concept showing discovery, build and launch on a timeline'),
     searchTitle: 'Digital Consultancy & Technical Discovery',
     question: 'Which problem should you tackle first?',
     summary:
@@ -67,15 +66,13 @@ export const services: Service[] = [
     slug: 'websites-and-cms',
     title: 'Websites and CMS',
     shortTitle: 'Websites & CMS',
-    image: websitesImage,
-    imageWidth: 820,
-    imageHeight: 460,
+    ...serviceImage('cms', 'CMS concept showing an editor publishing a hotel offer across two properties'),
     searchTitle: 'Hotel Website Development & CMS',
     question: 'Can guests find the right room, offer or spa day?',
     summary:
       'I build hotel and hospitality websites with clear booking routes and a CMS your team can use to update rooms, menus and offers.',
     intro:
-      'I build websites for hotels, resorts and hospitality groups. Guests need to find the right stay and check availability. Your team needs to publish a seasonal offer or change a menu without waiting for a developer.',
+      'I build hospitality websites for hotels, resorts and spas. Guests can compare rooms and check availability from the offer they’re reading. Your team can change menus, prices and seasonal packages in the CMS without waiting for a developer.',
     tags: ['Vue', 'Laravel', 'Statamic'],
     outcomes: [
       'A website that explains the business clearly and feels easier to trust',
@@ -99,9 +96,7 @@ export const services: Service[] = [
     slug: 'website-hosting-and-care',
     title: 'Website hosting and care',
     shortTitle: 'Hosting & care',
-    image: hostingImage,
-    imageWidth: 1305,
-    imageHeight: 746,
+    ...serviceImage('health', 'Site monitoring concept showing uptime, backup and SSL checks'),
     searchTitle: 'UK WordPress Hosting & Website Care',
     question: 'Who keeps your WordPress website up to date?',
     summary:
@@ -166,20 +161,18 @@ export const services: Service[] = [
     slug: 'systems-and-integrations',
     title: 'Systems and integrations',
     shortTitle: 'Systems',
-    image: integrationsImage,
-    imageWidth: 1200,
-    imageHeight: 840,
-    searchTitle: 'Booking System & API Integration',
+    ...serviceImage('booking', 'Booking dashboard concept showing availability, payment and confirmation'),
+    searchTitle: 'Hotel & Spa Booking System Integration',
     question: 'What happens if a payment succeeds but the booking fails?',
     summary:
-      'I connect booking engines, payment providers and CRMs through APIs so hotel, spa and venue teams can track reservations and resolve failed bookings.',
+      'Connect your hotel or spa website to an existing booking engine. I check availability, payments and confirmations, including ResortSuite integrations.',
     intro:
-      'I help hotels, spas and venues connect their websites to booking engines, payment providers and customer records. I start with the steps your team still handles by hand, from checking availability to chasing missing confirmations.',
+      'I connect hotel, spa and venue websites to existing booking systems. Sometimes a link that carries dates and guest numbers is enough. If guests need to check live availability or prices on your site, I check what your provider’s API supports.',
     tags: ['APIs', 'Automation', 'Reporting'],
     outcomes: [
-      'Cleaner handoffs between the tools the business already relies on',
-      'Less manual re-keying, checking and workaround-heavy admin',
-      'Better visibility into the workflows that affect revenue and service',
+      'A record of which dates, guest details and rate codes the booking engine accepts',
+      'A way for staff to match a payment to its reservation before retrying',
+      'Separate counts for booking clicks and confirmed stays where the provider shares confirmation data',
     ],
     work: [
       'API integrations and middleware',
@@ -191,7 +184,7 @@ export const services: Service[] = [
     approach:
       'I map which system owns availability, where the payment is recorded and how staff can tell whether a reservation went through. Then I design the checks and alerts staff need to spot a mismatch before they retry a booking.',
     example:
-      'At Barons Eden, now Hiddenwell, I worked in a two-person team on a spa booking platform. I built parts of the Laravel backend and Vue interface and connected the new booking journey to the existing ResortSuite system.',
+      'At Barons Eden, now Hiddenwell, we kept ResortSuite and rebuilt the online booking system from scratch. I worked on both sides of the integration in a two-person team. The new Laravel application used the ResortSuite API, and guests booked through a separate Vue frontend.',
     project: {
       url: '/projects/hiddenwell-barons-eden',
       label: 'Explore the ResortSuite spa booking integration',

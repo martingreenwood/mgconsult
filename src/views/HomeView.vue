@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { pobPath, recentProjectCards } from '@/content/caseStudies'
+import PobResults from '@/components/PobResults.vue'
 import { pageData } from '@/services/pageData'
 import { onMounted, ref } from 'vue'
 import type { ContentCard } from '@/services/contentApi'
@@ -8,7 +10,7 @@ import { fallbackProjects } from '@/content/projects'
 import { services } from '@/content/services'
 import EnquiryActions from '@/components/EnquiryActions.vue'
 import FAQ from '@/components/FAQ.vue'
-import martinGreenwoodImage from '@/assets/img/martin-greenwood.webp'
+import martinGreenwoodImage from '@/assets/img/martin-illustration-comic.webp'
 
 const initial = pageData()
 
@@ -60,7 +62,7 @@ const emitContact = () => {
 }
 
 const insights = ref<ContentCard[]>(initial.insights ?? fallbackInsights)
-const recentProjects = ref<ContentCard[]>(initial.projects ?? fallbackProjects.slice(0, 6))
+const recentProjects = ref<ContentCard[]>(initial.projects ?? recentProjectCards(fallbackProjects))
 
 onMounted(async () => {
   if (initial.path) return
@@ -70,7 +72,7 @@ onMounted(async () => {
   ])
 
   if (cmsProjects.status === 'fulfilled' && cmsProjects.value.length > 0) {
-    recentProjects.value = cmsProjects.value.slice(0, 6)
+    recentProjects.value = recentProjectCards(cmsProjects.value)
   }
 
   if (cmsInsights.status === 'fulfilled' && cmsInsights.value.length > 0) {
@@ -102,7 +104,7 @@ onMounted(async () => {
   </section>
 
   <section v-reveal class="partner-marquee" aria-labelledby="partner-marquee-title">
-    <p id="partner-marquee-title" class="eyebrow">Proudly partnering with independent businesses</p>
+    <p id="partner-marquee-title" class="eyebrow">Brands I’ve worked on, independently and with agency teams</p>
     <div class="partner-marquee__viewport">
       <div class="partner-marquee__track">
         <div class="partner-marquee__set" role="list" aria-label="Partner logos">
@@ -161,9 +163,11 @@ onMounted(async () => {
           v-image-reveal
           class="recent-project-card__image"
           :src="service.image"
-          :alt="`${service.title} service illustration`"
-          :width="service.imageWidth"
-          :height="service.imageHeight"
+          :srcset="service.imageSrcset"
+          sizes="(max-width: 920px) 94vw, (max-width: 1200px) 31vw, 300px"
+          :alt="service.imageAlt"
+          width="1200"
+          height="800"
           loading="lazy"
           decoding="async"
         >
@@ -187,6 +191,19 @@ onMounted(async () => {
       </div>
       <a class="button button--line" href="/projects">All projects</a>
     </div>
+
+    <article class="featured-result" aria-labelledby="pob-title">
+      <div>
+        <p class="eyebrow">Featured project</p>
+        <h3 id="pob-title">PoB Hotels</h3>
+        <p>
+          At Journey, I developed the WordPress site where guests can explore independent hotels
+          and book directly with their chosen property.
+        </p>
+        <a class="text-link" :href="pobPath">See how the site works</a>
+      </div>
+      <PobResults />
+    </article>
 
     <div class="recent-project-grid">
       <a
@@ -225,7 +242,7 @@ onMounted(async () => {
 
   <section id="about" v-reveal class="about-section" aria-labelledby="about-title">
     <div class="about-section__headshot">
-      <img v-image-reveal :src="martinGreenwoodImage" alt="Martin Greenwood" width="760" height="950" loading="lazy" decoding="async">
+      <img v-image-reveal :src="martinGreenwoodImage" alt="Illustrated portrait of Martin Greenwood" width="960" height="1200" loading="lazy" decoding="async">
     </div>
     <div class="about-section__copy">
       <p class="eyebrow">About</p>
@@ -292,3 +309,30 @@ onMounted(async () => {
     <EnquiryActions />
   </section>
 </template>
+
+<style scoped>
+.featured-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--space-xl);
+  max-width: 78rem;
+  margin: 0 auto var(--space-3xl);
+}
+
+.featured-result > div {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+}
+
+.featured-result h3 {
+  font-size: 2rem;
+}
+
+@media (max-width: 55rem) {
+  .featured-result {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

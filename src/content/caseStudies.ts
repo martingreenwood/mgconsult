@@ -1,5 +1,11 @@
 import type { Enquiry } from './enquiries'
 
+export const pobPath = '/projects/pride-of-brittan-hotels'
+
+export function recentProjectCards<T extends { url: string }>(projects: T[]) {
+  return projects.filter(project => !project.url.endsWith(pobPath)).slice(0, 6)
+}
+
 type Focus = Extract<Enquiry, 'website' | 'booking' | 'integration' | 'advice'>
 
 export const projectServices = {
@@ -45,7 +51,7 @@ export const caseStudies: Record<string, { focus: Focus; highlight: string }> = 
   'pride-of-brittan-hotels': {
     focus: 'website',
     highlight:
-      'Journey reports a 416% increase in website traffic and 650,000 new users across the wider website and digital marketing partnership. My part was developing the WordPress site at Journey.',
+      'At Journey, I developed a WordPress site that lets guests compare independent hotels in one place. Each hotel keeps its own booking system and takes reservations directly.',
   },
   'luxury-lodges': {
     focus: 'website',
@@ -75,7 +81,7 @@ export const caseStudies: Record<string, { focus: Focus; highlight: string }> = 
   'welcome-break': {
     focus: 'website',
     highlight:
-      'Drivers can check which facilities, hotels and food outlets are available at a stop. Visitors can also adjust contrast, text size and link visibility.',
+      'Across a network of more than 60 service areas, drivers can check which facilities, hotels and food outlets are available at each stop. Visitors can also adjust contrast, text size and link visibility.',
   },
   'calcot-collection': {
     focus: 'website',
@@ -90,7 +96,7 @@ export const caseStudies: Record<string, { focus: Focus; highlight: string }> = 
   'hiddenwell-barons-eden': {
     focus: 'booking',
     highlight:
-      'In a two-person team, I built parts of the Laravel backend and Vue interface around ResortSuite. Guests could choose a destination, date and party size to see relevant availability and pricing.',
+      'As one of two developers at Barons Eden, I built a new spa booking system from the ground up. We used Laravel for booking logic and custom tools to create, view, edit and delete records. Laravel connected to the ResortSuite API, while guests booked through a separate Vue frontend.',
   },
   beaverbrook: {
     focus: 'integration',

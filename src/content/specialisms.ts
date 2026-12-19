@@ -2,9 +2,9 @@ export const specialisms = [
   {
     slug: 'laravel-consultant',
     parent: 'digital-consultancy',
-    title: 'Laravel consultant',
+    title: 'Freelance Laravel developer and consultant',
     summary:
-      'Independent Laravel code reviews, upgrade planning and hands-on fixes for teams maintaining PHP applications, booking systems and internal tools.',
+      'UK freelance Laravel developer for code reviews, upgrades and hands-on repairs to booking systems, internal tools and PHP applications.',
   },
   {
     slug: 'technical-partner',
@@ -25,14 +25,14 @@ export const specialisms = [
     parent: 'digital-consultancy',
     title: 'Fractional technical director',
     summary:
-      'Part-time technical leadership for business owners choosing platforms, managing suppliers and deciding where to invest their development budget.',
+      'Part-time technical leadership for UK businesses. Compare supplier quotes, decide whether to rebuild and agree how to check the work before signing it off.',
   },
   {
     slug: 'statamic-developer',
     parent: 'websites-and-cms',
     title: 'Statamic developer',
     summary:
-      'I build and migrate Statamic websites, with reusable content, editor-friendly page layouts and Laravel integrations for marketing teams.',
+      'UK freelance Statamic developer for CMS migrations, Laravel integrations and websites where editors can update an offer once across multiple pages.',
   },
   {
     slug: 'website-rescue',

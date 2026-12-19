@@ -59,7 +59,7 @@ export const industryDetails: Record<string, IndustryDetail> = {
     ],
     services: [
       ['/service/websites-and-cms', 'Hotel website and CMS development'],
-      ['/api-integration-consultant', 'Reservation system integration'],
+      ['/service/systems-and-integrations', 'Hotel booking engine integration'],
     ],
     faqs: [
       {
@@ -91,7 +91,7 @@ export const industryDetails: Record<string, IndustryDetail> = {
     approach: [
       'A day can have capacity for two guests and only one massage slot left. I map out what the package promises, what can be staggered and which resources must be available at the same time.',
       'With the reservations team, I test what should happen when a slot disappears during checkout or a guest wants to pay with a voucher. The answers determine when to recheck availability and what to show if a booking can’t be completed.',
-      'At Barons Eden, now Hiddenwell, I worked in a two-person team building a Laravel and Vue booking experience around ResortSuite. Guests could select a destination, experience, date and party size to see relevant availability and pricing.',
+      'At Barons Eden, now Hiddenwell, we built a new booking system from the ground up while keeping ResortSuite in place. Guests could choose a spa, experience, date and party size in Vue. Behind the scenes, Laravel used the ResortSuite API to retrieve availability and prices.',
     ],
     services: [
       ['/service/systems-and-integrations', 'Spa booking and payment integration'],

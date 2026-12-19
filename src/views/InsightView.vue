@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reading } from '@/content/reading'
-import portrait from '@/assets/img/martin-greenwood.webp'
+import portrait from '@/assets/img/martin-illustration-200.webp'
 import { pageData } from '@/services/pageData'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'

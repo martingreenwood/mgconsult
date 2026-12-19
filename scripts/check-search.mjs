@@ -2,6 +2,12 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 
+function checkTheme(document, path) {
+  for (const mode of ['light', 'dark']) {
+    assert(document.head.querySelector(`meta[name="theme-color"][media="(prefers-color-scheme: ${mode})"]`), path)
+  }
+}
+
 const sitemap = new JSDOM(readFileSync('dist/sitemap.xml', 'utf8'), { contentType: 'text/xml' })
 const titles = new Set()
 const descriptions = new Set()
@@ -16,6 +22,7 @@ for (const loc of locations) {
   assert.equal(document.querySelectorAll('link[rel="canonical"]').length, 1)
   assert.equal(document.querySelector('link[rel="canonical"]').href, url)
   assert.equal(document.querySelector('meta[property="og:url"]').content, url)
+  checkTheme(document, path)
   const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)
   const node = (type) => graph['@graph'].find((item) => [item['@type']].flat().includes(type))
   assert.equal(node('WebPage').url, url)
@@ -26,7 +33,7 @@ for (const loc of locations) {
   if (path !== '/') assert.equal(node('BreadcrumbList').itemListElement.at(-1).item, url)
   if (document.querySelector('.service-hero')) assert.equal(node('Service').url, url)
   assert(document.querySelector('link[data-route-preload]'), path)
-  for (const image of document.querySelectorAll('img[src^="/assets/cms/"]')) {
+  for (const image of document.querySelectorAll('img[src^="/assets/cms/"], img[src^="/images/service-concepts/"]')) {
     assert(image.sizes && image.srcset, path)
     for (const candidate of image.srcset.split(',')) {
       const file = candidate.trim().split(' ')[0]
@@ -102,6 +109,7 @@ for (const loc of locations) {
   descriptions.add(description)
 }
 const errorPage = new JSDOM(readFileSync('dist/404.html', 'utf8')).window.document
+checkTheme(errorPage, '/404.html')
 assert.match(errorPage.querySelector('meta[name="robots"]').content, /noindex/)
 assert(!errorPage.querySelector('link[rel="canonical"]'))
 const guide = readFileSync('dist/llms.txt', 'utf8')

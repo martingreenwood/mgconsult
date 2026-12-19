@@ -1,6 +1,6 @@
 import { reading } from '../src/content/reading'
 import { industries, industryIndex } from '../src/content/industries'
-import { caseStudies } from '../src/content/caseStudies'
+import { caseStudies, recentProjectCards } from '../src/content/caseStudies'
 import { specialisms } from '../src/content/specialisms'
 import { optimiseImages } from './responsive-images.mjs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -111,7 +111,7 @@ async function render(path, data) {
 for (const [path, seo] of pages) {
   const data = {}
   if (path === '/') {
-    data.projects = collections.projects.slice(0, 6)
+    data.projects = recentProjectCards(collections.projects)
     data.insights = collections.insights.slice(0, 3)
   } else if (path === '/projects') data.projects = collections.projects
   else if (path === '/insights') data.insights = collections.insights

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PobResults from '@/components/PobResults.vue'
 import EnquiryActions from '@/components/EnquiryActions.vue'
 import { serviceEnquiries } from '@/content/enquiries'
 import { pageData } from '@/services/pageData'
@@ -51,9 +52,11 @@ const enquiry = computed(() => serviceEnquiries[service.value?.slug ?? ''])
       <div class="service-hero__media">
         <img
           :src="service.image"
-          :alt="`${service.title} service illustration`"
-          :width="service.imageWidth"
-          :height="service.imageHeight"
+          :srcset="service.imageSrcset"
+          sizes="(max-width: 920px) 94vw, min(48vw, 610px)"
+          :alt="service.imageAlt"
+          width="1200"
+          height="800"
           loading="eager" fetchpriority="high"
           decoding="async"
         >
@@ -137,6 +140,7 @@ const enquiry = computed(() => serviceEnquiries[service.value?.slug ?? ''])
       <div class="about-section__copy">
         <p>{{ service.approach }}</p>
         <p>{{ service.example }}</p>
+        <PobResults v-if="service.slug === 'agency-development-support'" />
         <nav v-if="specialistLinks.length" class="project-links" aria-label="Specialist support">
           <p class="eyebrow">Specialist support</p>
           <a v-for="page in specialistLinks" :key="page.slug" class="text-link" :href="'/' + page.slug">{{ page.title }}</a>
@@ -174,9 +178,11 @@ const enquiry = computed(() => serviceEnquiries[service.value?.slug ?? ''])
             v-image-reveal
             class="recent-project-card__image"
             :src="related.image"
-            :alt="`${related.title} service illustration`"
-            :width="related.imageWidth"
-            :height="related.imageHeight"
+            :srcset="related.imageSrcset"
+            sizes="(max-width: 920px) 94vw, min(48vw, 610px)"
+            :alt="related.imageAlt"
+            width="1200"
+            height="800"
             loading="lazy"
             decoding="async"
           >

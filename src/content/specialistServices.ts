@@ -10,7 +10,7 @@ const details: Record<
 > = {
   'laravel-consultant': {
     intro:
-      'I review Laravel applications and work alongside your developers to make difficult changes safer. A good starting point is a feature you keep postponing, a slow workflow or a framework upgrade that has stalled.',
+      'I help UK teams upgrade Laravel applications and fix problems in live systems. If bookings slow down or a release keeps slipping, I can review the code, agree priorities with your team and implement the first fix.',
     question: 'Can you upgrade without interrupting live bookings?',
     outcomes: [
       'A list of dependencies and custom code likely to block the upgrade',
@@ -27,7 +27,7 @@ const details: Record<
     approach:
       'I start with a transaction that matters to the business and follow it from the request through the database, queues and external APIs. The review explains where that transaction can fail, how to reproduce the failure and what I would fix first.',
     example:
-      'At Barons Eden, now Hiddenwell, I worked in a two-person team building a Laravel and Vue booking platform around ResortSuite. The important boundary was between what guests could select online and what the existing reservations system could actually supply.',
+      'At Barons Eden, now Hiddenwell, I was one of two developers on a greenfield booking platform. We built the booking logic and custom CRUD tools in Laravel and integrated the ResortSuite API. I also worked on the decoupled Vue frontend where guests searched for availability and booked their visits.',
     project: {
       url: '/projects/hiddenwell-barons-eden',
       label: 'See the Laravel spa booking platform',
@@ -93,7 +93,7 @@ const details: Record<
     ],
     proof: 'When is a fractional director a good fit?',
     approach:
-      'It suits a business that has people to deliver the work but needs experienced technical judgement at regular intervals. We agree which decisions I can make, which need your approval and how often leadership needs an update.',
+      'If you need a second opinion on one quote, a one-off review may be enough. A fractional technical director stays involved as suppliers deliver the work. We agree which decisions I can take, which need your approval and when we’ll review progress.',
     example:
       'Consider two quotes for a booking platform. One includes migrating vouchers, staff training and parallel running. The other covers only the new checkout. I would bring both proposals onto the same footing before asking you to choose.',
   },
@@ -116,7 +116,8 @@ const details: Record<
     approach:
       'Take a hotel group with three properties. Each spa package needs a price, valid dates and a booking link. In Statamic I can link the package to the properties that sell it, so the same entry can appear on the spa page, the offers listing and the right hotel pages.',
     example:
-      'I would test the awkward cases first. What if one property stops offering the package? What happens to an old campaign link when the offer expires? Those decisions shape the content model and the redirects. Send me a page your team struggles to update and I can start there.',
+      'This site uses Statamic too. I write each Insight in the control panel. A scheduled check picks up published changes, builds the article and updates the sitemap. The existing site stays live while the new pages are tested.',
+    project: { url: '/insights', label: 'See the articles published through Statamic' },
   },
   'website-rescue': {
     intro:

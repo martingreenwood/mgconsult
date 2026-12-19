@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PobResults from '@/components/PobResults.vue'
 import EnquiryActions from '@/components/EnquiryActions.vue'
 import { caseStudies, projectServices } from '@/content/caseStudies'
 import { pageData } from '@/services/pageData'
@@ -179,6 +180,7 @@ watch(slug, loadProject)
         <div v-reveal class="project-detail-body__intro">
           <h2 class="eyebrow">Project highlights</h2>
           <p v-if="study" class="highlight">{{ study.highlight }}</p>
+          <PobResults v-if="slug === 'pride-of-brittan-hotels'" show-quote />
           <a class="text-link" :href="service.href">{{ service.label }}</a>
         </div>
 
