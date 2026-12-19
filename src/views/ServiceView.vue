@@ -31,9 +31,6 @@ const relatedServices = computed(() => {
 
 const enquiry = computed(() => serviceEnquiries[service.value?.slug ?? ''])
 
-const emitContact = () => {
-  window.dispatchEvent(new CustomEvent('open-contact-modal'))
-}
 </script>
 
 <template>
@@ -45,14 +42,10 @@ const emitContact = () => {
           {{ service.title }}
         </h1>
         <p>{{ service.intro }}</p>
-        <div class="home-hero__actions">
-          <button class="button button--dark" type="button" @click="emitContact">
-            Book a call
-          </button>
-          <a class="button button--line" href="/#services">
-            Back to services
-          </a>
-        </div>
+        <EnquiryActions :type="enquiry.type" />
+        <a v-if="service.project" class="text-link" :href="service.project.url">
+          {{ service.project.label }}
+        </a>
       </div>
 
       <div class="service-hero__media">
@@ -144,9 +137,6 @@ const emitContact = () => {
       <div class="about-section__copy">
         <p>{{ service.approach }}</p>
         <p>{{ service.example }}</p>
-        <a v-if="service.project" class="text-link" :href="service.project.url">
-          {{ service.project.label }}
-        </a>
         <nav v-if="specialistLinks.length" class="project-links" aria-label="Specialist support">
           <p class="eyebrow">Specialist support</p>
           <a v-for="page in specialistLinks" :key="page.slug" class="text-link" :href="'/' + page.slug">{{ page.title }}</a>

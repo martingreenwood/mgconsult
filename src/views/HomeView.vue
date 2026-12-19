@@ -6,6 +6,7 @@ import { fetchContentCards } from '@/services/contentApi'
 import { fallbackInsights } from '@/content/insights'
 import { fallbackProjects } from '@/content/projects'
 import { services } from '@/content/services'
+import EnquiryActions from '@/components/EnquiryActions.vue'
 import FAQ from '@/components/FAQ.vue'
 import martinGreenwoodImage from '@/assets/img/martin-greenwood.webp'
 
@@ -82,15 +83,15 @@ onMounted(async () => {
   <section class="home-hero" aria-labelledby="home-hero-title">
     <div class="home-hero__copy">
       <h1 id="home-hero-title">
-        Your website development and integration partner
+        Website development and booking integrations
       </h1>
       <p>
-        I add value to businesses by making their digital setup feel less accidental: sharper websites,
-        better CMS foundations, reliable integrations and practical technical direction.
+        I’m Martin Greenwood. I help hotels, spas and agencies build websites their teams can
+        update, simplify online bookings and connect the systems behind them.
       </p>
       <div class="home-hero__actions">
         <button class="button button--dark" type="button" @click="emitContact">
-          Start a project
+          Book a call
         </button>
         <a class="button button--line" href="/projects">
           See recent work
@@ -144,7 +145,7 @@ onMounted(async () => {
   <section id="services" v-reveal class="section section--cream" aria-labelledby="services-title">
     <div class="section-heading">
       <p class="eyebrow">Services</p>
-      <h2 id="services-title">Strategy, build and integration work that moves together.</h2>
+      <h2 id="services-title">Where do you need help?</h2>
     </div>
 
     <div class="service-grid homepage-card-grid">
@@ -182,7 +183,7 @@ onMounted(async () => {
     <div class="section-heading section-heading--split">
       <div>
         <p class="eyebrow">Recent projects</p>
-        <h2 id="recent-projects-title">A few recent examples from the project archive.</h2>
+        <h2 id="recent-projects-title">Recent websites, booking systems and tools.</h2>
       </div>
       <a class="button button--line" href="/projects">All projects</a>
     </div>
@@ -286,9 +287,8 @@ onMounted(async () => {
 
   <section v-reveal class="final-cta" aria-label="Start a conversation">
     <p class="eyebrow">Next step</p>
-    <h2>Got a website, workflow or integration that needs sharper direction?</h2>
-    <button class="button button--dark" type="button" @click="emitContact">
-      Talk to Martin
-    </button>
+    <h2>What’s getting in your customers’ way?</h2>
+    <p>Send me a link and tell me where they get stuck. A few sentences are enough.</p>
+    <EnquiryActions />
   </section>
 </template>

@@ -134,6 +134,9 @@ watch(slug, loadProject)
           </div>
           <h1>{{ project.title }}</h1>
           <p>{{ project.intro }}</p>
+          <a class="text-link" :href="'/contact?topic=' + focus + '#enquiry'">
+            Discuss a similar project
+          </a>
         </div>
 
         <div v-if="project.image" class="project-detail-hero__media">

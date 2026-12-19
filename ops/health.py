@@ -58,6 +58,12 @@ class Page(HTMLParser):
         if tag in ('a', 'img'):
             value = data.get('src' if tag == 'img' else 'href')
             if value:
+                # Cloudflare replaces these placeholders with email addresses or mailto links.
+                if tag == 'a' and (
+                    value.startswith('/cdn-cgi/l/email-protection#')
+                    or (value == '/cdn-cgi/l/email-protection' and data.get('data-cfemail'))
+                ):
+                    return
                 target = urljoin(self.url, value).split('#')[0]
                 if owned(target):
                     (self.images if tag == 'img' else self.links).add(target)

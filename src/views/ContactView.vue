@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
-import { enquiryTypes } from '@/content/enquiries'
+import { computed, onMounted, reactive, ref } from 'vue'
+import { enquiryQuestions, enquiryTypes, type Enquiry } from '@/content/enquiries'
 import { trackContact } from '@/services/analyticsConsent'
 import { submitContactForm } from '@/services/contactApi'
 
@@ -22,6 +22,13 @@ const form = reactive({
   timing: '',
   message: '',
   website: '',
+})
+
+const messageHint = computed(() => {
+  const topic = (Object.keys(enquiryTypes) as Enquiry[]).find(
+    key => enquiryTypes[key] === form.projectType,
+  )
+  return topic ? enquiryQuestions[topic] : 'What would you like to change?'
 })
 
 const isSubmitting = ref(false)
@@ -126,7 +133,7 @@ const submitForm = async () => {
           <p class="eyebrow">Project enquiry</p>
           <h2>What would you like to change?</h2>
           <p>
-            Tell me what you have today and what you need it to do. A few sentences are enough.
+            A few sentences are enough. I’ll reply by email to discuss the next step.
           </p>
         </div>
 
@@ -144,11 +151,6 @@ const submitForm = async () => {
           </div>
 
           <label>
-            <span>Company / organisation</span>
-            <input v-model="form.company" name="company" autocomplete="organization" />
-          </label>
-
-          <label>
             <span>What do you need help with?</span>
             <select v-model="form.projectType" name="projectType" required>
               <option v-for="type in projectTypes" :key="type" :value="type">
@@ -157,39 +159,50 @@ const submitForm = async () => {
             </select>
           </label>
 
-          <div class="contact-form__grid">
-            <label>
-              <span>Budget (optional)</span>
-              <select v-model="form.budget" name="budget">
-                <option value="">Still deciding</option>
-                <option>Under £2,500</option>
-                <option>£2,500 to £5,000</option>
-                <option>£5,000 to £10,000</option>
-                <option>Over £10,000</option>
-              </select>
-            </label>
-            <label>
-              <span>Start date (optional)</span>
-              <select v-model="form.timing" name="timing">
-                <option value="">Flexible</option>
-                <option>As soon as possible</option>
-                <option>Within a month</option>
-                <option>In 1–3 months</option>
-                <option>In more than 3 months</option>
-              </select>
-            </label>
-          </div>
-
           <label>
             <span>Message</span>
+            <small id="message-hint">{{ messageHint }}</small>
             <textarea
+              aria-describedby="message-hint"
               v-model="form.message"
               name="message"
               rows="5"
               required
-              placeholder="A short version is fine. What exists now, what needs to change, and what would make this useful?"
             />
           </label>
+
+          <details class="contact-form__optional">
+            <summary>Company, budget and start date (optional)</summary>
+            <div>
+              <label>
+                <span>Company / organisation</span>
+                <input v-model="form.company" name="company" autocomplete="organization" />
+              </label>
+
+              <div class="contact-form__grid">
+                <label>
+                  <span>Budget (optional)</span>
+                  <select v-model="form.budget" name="budget">
+                    <option value="">Still deciding</option>
+                    <option>Under £2,500</option>
+                    <option>£2,500 to £5,000</option>
+                    <option>£5,000 to £10,000</option>
+                    <option>Over £10,000</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Start date (optional)</span>
+                  <select v-model="form.timing" name="timing">
+                    <option value="">Flexible</option>
+                    <option>As soon as possible</option>
+                    <option>Within a month</option>
+                    <option>In 1–3 months</option>
+                    <option>In more than 3 months</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </details>
 
           <label class="contact-form__honeypot" aria-hidden="true">
             <span>Website</span>

@@ -14,6 +14,18 @@ afterEach(() => {
 })
 
 describe('Contact conversions', () => {
+  it('adapts the message prompt without overwriting a draft', async () => {
+    history.replaceState({}, '', '/contact?topic=integration')
+    const wrapper = mount(ContactView, { global: { directives: { reveal: {} } } })
+    await flushPromises()
+    expect(wrapper.get('#message-hint').text()).toContain('share data')
+    await wrapper.get('textarea').setValue('Existing draft')
+    await wrapper.get('select[name=projectType]').setValue('Booking journey')
+    expect(wrapper.get('#message-hint').text()).toContain('trying to book')
+    expect(wrapper.get('textarea').element.value).toBe('Existing draft')
+    wrapper.unmount()
+  })
+
   it('prefills the topic and sends optional details only to the enquiry API', async () => {
     history.replaceState({}, '', '/contact?topic=integration')
     const wrapper = mount(ContactView, { global: { directives: { reveal: {} } } })

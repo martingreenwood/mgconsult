@@ -1651,6 +1651,18 @@ p {
   gap: var(--space-lg);
 }
 
+.contact-form__optional summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: var(--space-sm);
+}
+
+.contact-form__optional > div {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
 .contact-form label {
   display: grid;
   gap: var(--space-sm);

@@ -8,6 +8,14 @@ export const enquiryTypes = {
 
 export type Enquiry = keyof typeof enquiryTypes
 
+export const enquiryQuestions: Record<Enquiry, string> = {
+  website: 'What should visitors be able to do? Share your current site if you have one.',
+  booking: 'What are customers trying to book, and where do they get stuck?',
+  integration: 'Which systems should share data, and what do you currently copy by hand?',
+  advice: 'What decision are you trying to make, and what options are you considering?',
+  support: 'What would you like me to look after, and who handles it today?',
+}
+
 export const serviceEnquiries: Record<string, { type: Enquiry; prompt: string }> = {
   'laravel-consultant': {
     type: 'advice',
