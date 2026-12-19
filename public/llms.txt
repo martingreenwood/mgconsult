@@ -1,27 +1,54 @@
 # Martin Greenwood
 
-Martin Greenwood is an independent senior technical partner helping businesses improve websites, CMS platforms, integrations, booking journeys, internal tools, and operational software.
+> Martin Greenwood is an independent UK technical consultant working on Laravel applications, CMS websites, booking systems and API integrations.
 
-## Primary pages
+## About and enquiries
 
-- [Home](https://martingreenwood.com/)
-- [Services](https://martingreenwood.com/#services)
-- [Projects](https://martingreenwood.com/projects)
-- [Insights](https://martingreenwood.com/insights)
-- [About Martin](https://martingreenwood.com/about)
-- [Contact](https://martingreenwood.com/contact)
-- [Privacy notice](https://martingreenwood.com/privacy)
+- [PHP, CMS & Systems Integration Consultant](https://martingreenwood.com/) I help businesses fix PHP applications, build CMS websites and connect booking systems, payments and internal tools. Available for projects and ongoing support.
+- [About Martin Greenwood](https://martingreenwood.com/about) About Martin Greenwood, independent digital consultant for websites, CMS platforms, integrations and operational systems.
+- [Contact](https://martingreenwood.com/contact) Contact Martin Greenwood about websites, CMS platforms, integrations, booking journeys and technical partnership.
+- [Book a Discovery Call](https://martingreenwood.com/book-a-call) Choose a time to talk directly with Martin Greenwood about your website, CMS, booking system or integration project.
+- [Privacy Notice](https://martingreenwood.com/privacy) Privacy notice for martingreenwood.com, including contact enquiries, analytics consent, cookies and data rights.
 
 ## Services
 
-- [Digital consultancy](https://martingreenwood.com/service/digital-consultancy)
-- [Websites and CMS](https://martingreenwood.com/service/websites-and-cms)
-- [Website hosting and care](https://martingreenwood.com/service/website-hosting-and-care)
-- [Systems and integrations](https://martingreenwood.com/service/systems-and-integrations)
+- [Digital Consultancy & Technical Discovery](https://martingreenwood.com/service/digital-consultancy) I help teams assess websites, CMS platforms and connected systems, compare options and turn technical discovery into a practical delivery plan.
+- [Hotel Website Development & CMS](https://martingreenwood.com/service/websites-and-cms) I build hotel and hospitality websites with clear booking routes and a CMS your team can use to update rooms, menus and offers.
+- [UK WordPress Hosting & Website Care](https://martingreenwood.com/service/website-hosting-and-care) UK managed hosting from £250 a year includes daily backups and monitoring. WordPress care at £600 a year adds tested updates and fixes.
+- [Booking System & API Integration](https://martingreenwood.com/service/systems-and-integrations) I connect booking engines, payment providers and CRMs through APIs so hotel, spa and venue teams can track reservations and resolve failed bookings.
 
-## Site information
+## Specialist support
 
-- Language: British English
-- Primary market: United Kingdom
-- Topics: PHP, Laravel, Vue, Statamic, CMS architecture, API integration, booking systems, dashboards, internal tools, and technical consultancy
-- Contact enquiries should use the website contact page
+- [Laravel consultant](https://martingreenwood.com/laravel-consultant) Independent Laravel code reviews, upgrade planning and hands-on fixes for teams maintaining PHP applications, booking systems and internal tools.
+- [Technical partner](https://martingreenwood.com/technical-partner) Ongoing technical support for businesses that need one person to understand their website, integrations and internal tools, plan changes and deliver them.
+- [Agency development support](https://martingreenwood.com/agency-development-support) Senior development support for agencies scoping, building and handing over WordPress, Statamic and Laravel projects for their clients.
+- [Fractional technical director](https://martingreenwood.com/fractional-technical-director) Part-time technical leadership for business owners choosing platforms, managing suppliers and deciding where to invest their development budget.
+- [Statamic developer](https://martingreenwood.com/statamic-developer) I build and migrate Statamic websites, with reusable content, editor-friendly page layouts and Laravel integrations for marketing teams.
+- [Website rescue](https://martingreenwood.com/website-rescue) I help teams take over an inherited PHP or WordPress website, diagnose recurring faults and put a reliable release process in place.
+- [API integration consultant](https://martingreenwood.com/api-integration-consultant) I design and build API integrations for CRMs, finance systems and internal tools, with clear rules for data ownership, retries and reconciliation.
+
+## Industries
+
+- [Websites for Hospitality, Tourism & Cultural Venues](https://martingreenwood.com/industries) Explore how I approach hotel websites, spa reservations, destination directories and event discovery, with examples from resort groups, independent hotels and visitor destinations.
+- [Tourism Websites & Destination Directories](https://martingreenwood.com/industries/travel-and-tourism) Destination websites, searchable directories and location finders for tourism teams helping visitors plan trips and discover local businesses.
+- [Hotel Group Websites & Direct Bookings](https://martingreenwood.com/industries/hotels-and-hospitality) Help guests compare properties, find the right offer and carry their dates through to booking. Website and CMS development for hotels and resort groups.
+- [Spa Booking Systems & Wellness Websites](https://martingreenwood.com/industries/spas-and-wellness) Connect spa days, treatments and gift vouchers to live availability. I build booking journeys around the software your spa team already uses.
+- [Theatre Websites & Event Ticketing Integration](https://martingreenwood.com/industries/arts-and-culture) Help audiences find performances, check access information and choose a date. Website development and ticketing integration for theatres and cultural venues.
+
+## Selected projects
+
+- [Web Development & Integration Projects](https://martingreenwood.com/projects) Selected website, CMS, integration and digital operations projects from Martin Greenwood.
+- [Hiddenwell Headless Booking Platform](https://martingreenwood.com/projects/hiddenwell-barons-eden) A custom spa booking platform built at Barons Eden, now Hiddenwell. As part of a two-person team, I developed substantial parts of the Laravel backend and Vue frontend, helped shape the product’s UI and UX, and integrated the modern experience with the legacy ResortSuite booking system.
+- [PoB Hotels](https://martingreenwood.com/projects/pride-of-brittan-hotels) A custom WordPress website for PoB Hotels, developed while working agency-side at Journey to inspire discovery across a collection of more than 50 independent British hotels.
+- [Visit Kendal](https://martingreenwood.com/projects/visit-kendal) A custom WordPress destination website bringing Kendal’s visitor information, local businesses and events together in one easy-to-manage platform.
+- [Choom Scheduling](https://martingreenwood.com/projects/choom-scheduling) A multi-tenant Laravel scheduling platform, to manage availability, bookings, calendar integrations, and client appointments
+
+## Writing
+
+- [Web Development & Digital Consultancy Insights](https://martingreenwood.com/insights) Practical notes on better websites, calmer systems, CMS decisions and digital operations from Martin Greenwood.
+- [How to plan a Laravel booking integration](https://martingreenwood.com/insights/how-to-plan-a-laravel-booking-integration) What to check before connecting Laravel to a booking engine, including temporary holds, payment timeouts and duplicate reservations.
+- [How much does a hotel website cost?](https://martingreenwood.com/insights/how-much-does-a-hotel-website-cost) Compare two worked hotel website budgets and see how booking integrations, content migration and ongoing support affect the total.
+- [Why spa bookings fall through at checkout](https://martingreenwood.com/insights/why-spa-bookings-fall-through-at-checkout) Test your spa checkout for party pricing, treatment availability, vouchers and lost selections using a realistic booking for two.
+- [One of the best uses of AI right now isn’t building websites. It’s planning them.](https://martingreenwood.com/insights/one-of-the-best-uses-of-ai-right-now-isnt-building-websites-its-planning-them) How to use AI to plan a website, explore requirements and ask better questions before development starts.
+- [AI Doesn’t Replace Discovery - It Makes Discovery Better](https://martingreenwood.com/insights/ai-doesnt-replace-disco-very-it-makes-discovery-better) How AI can support digital discovery and help project teams get more from conversations with clients.
+- [The Biggest AI Mistake Developers Are Making](https://martingreenwood.com/insights/the-biggest-ai-mistake-developers-are-making) Martin Greenwood looks at a common mistake developers make with AI and how to rethink its role in software development.

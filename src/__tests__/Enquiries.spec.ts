@@ -1,0 +1,59 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
+import ContactView from '@/views/ContactView.vue'
+import ContactModal from '@/modals/ContactModal.vue'
+import { submitContactForm } from '@/services/contactApi'
+import { trackContact } from '@/services/analyticsConsent'
+
+vi.mock('@/services/contactApi', () => ({ submitContactForm: vi.fn() }))
+vi.mock('@/services/analyticsConsent', () => ({ trackContact: vi.fn() }))
+
+afterEach(() => {
+  vi.clearAllMocks()
+  history.replaceState({}, '', '/')
+})
+
+describe('Contact conversions', () => {
+  it('prefills the topic and sends optional details only to the enquiry API', async () => {
+    history.replaceState({}, '', '/contact?topic=integration')
+    const wrapper = mount(ContactView, { global: { directives: { reveal: {} } } })
+    await wrapper.get('select[name=budget]').setValue('Under £2,500')
+    await wrapper.get('select[name=timing]').setValue('Within a month')
+    await wrapper.get('textarea').setValue('Private brief')
+    await wrapper.get('form').trigger('submit')
+    await flushPromises()
+    expect(submitContactForm).toHaveBeenCalledWith(
+      expect.objectContaining({
+        projectType: 'Systems integration',
+        message: 'Private brief\n\nBudget: Under £2,500\n\nPreferred start: Within a month',
+      }),
+    )
+    expect(vi.mocked(trackContact).mock.calls).toEqual([['enquiry_sent']])
+    wrapper.unmount()
+  })
+
+  it('does not count a failed submission', async () => {
+    vi.mocked(submitContactForm).mockRejectedValueOnce(new Error('Try again'))
+    const wrapper = mount(ContactView, { global: { directives: { reveal: {} } } })
+    await wrapper.get('form').trigger('submit')
+    await flushPromises()
+    expect(trackContact).not.toHaveBeenCalled()
+    expect(wrapper.get('[role=status]').text()).toBe('Try again')
+    wrapper.unmount()
+  })
+
+  it('counts the widget confirmation once and ignores errors', async () => {
+    const wrapper = mount(ContactModal, { props: { visible: true } })
+    await flushPromises()
+    const widget = wrapper.get('#choom-booking-widget').element
+    widget.innerHTML = '<p>Could not complete booking</p>'
+    await flushPromises()
+    expect(vi.mocked(trackContact).mock.calls).toEqual([['booking_open']])
+    widget.innerHTML = '<div><h3>✓ Booking Confirmed!</h3></div>'
+    await flushPromises()
+    widget.append('View confirmation')
+    await flushPromises()
+    expect(vi.mocked(trackContact).mock.calls).toEqual([['booking_open'], ['booking_confirmed']])
+    wrapper.unmount()
+  })
+})

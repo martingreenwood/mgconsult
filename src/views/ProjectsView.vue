@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { pageData } from '@/services/pageData'
 import { computed, onMounted, ref } from 'vue'
 import { fallbackProjects } from '@/content/projects'
 import type { ContentCard } from '@/services/contentApi'
 import { fetchContentCards } from '@/services/contentApi'
 
-const projects = ref<ContentCard[]>(fallbackProjects)
+const initial = pageData()
+
+const projects = ref<ContentCard[]>(initial.projects ?? fallbackProjects)
 const activeFilter = ref('All projects')
 
 const defaultFilter = 'All projects'
@@ -48,6 +51,7 @@ const projectLabels = (project: ContentCard) => {
 }
 
 onMounted(async () => {
+  if (initial.path) return
   const cmsProjects = await Promise.allSettled([
     fetchContentCards('projects', 24),
   ])
@@ -60,7 +64,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section v-reveal class="projects-page-hero" aria-labelledby="projects-page-title">
+  <section class="projects-page-hero" aria-labelledby="projects-page-title">
     <div class="projects-page-hero__inner">
       <h1 id="projects-page-title">Projects.</h1>
     </div>

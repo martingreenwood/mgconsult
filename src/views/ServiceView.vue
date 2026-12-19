@@ -1,18 +1,35 @@
 <script setup lang="ts">
+import EnquiryActions from '@/components/EnquiryActions.vue'
+import { serviceEnquiries } from '@/content/enquiries'
+import { pageData } from '@/services/pageData'
+import { industries } from '@/content/industries'
+import { specialisms } from '@/content/specialisms'
+import { specialistService } from '@/content/specialistServices'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { findServiceBySlug, services } from '@/content/services'
 
 const route = useRoute()
 
-const service = computed(() => findServiceBySlug(
-  (route.meta.serviceSlug as string | undefined) ?? route.params.slug,
-))
+const service = computed(() => {
+  if (typeof route.meta.specialistSlug === 'string') return specialistService(route.meta.specialistSlug)
+  return findServiceBySlug((route.meta.serviceSlug as string | undefined) ?? route.params.slug)
+})
+
+const initial = pageData()
+const specialistLinks = computed(() => specialisms.filter(page => page.parent === service.value?.slug))
+const industryLinks = computed(() => industries.filter(item => {
+  if (service.value?.slug === 'websites-and-cms') return item.path.endsWith('hospitality') || item.path.endsWith('tourism')
+  if (service.value?.slug === 'systems-and-integrations') return item.path.endsWith('wellness') || item.path.endsWith('culture')
+  return false
+}))
 
 const relatedServices = computed(() => {
   if (!service.value) return services
   return services.filter((item) => item.slug !== service.value?.slug)
 })
+
+const enquiry = computed(() => serviceEnquiries[service.value?.slug ?? ''])
 
 const emitContact = () => {
   window.dispatchEvent(new CustomEvent('open-contact-modal'))
@@ -21,7 +38,7 @@ const emitContact = () => {
 
 <template>
   <template v-if="service">
-    <section v-reveal class="service-hero" :aria-labelledby="`service-${service.slug}-title`">
+    <section class="service-hero" :aria-labelledby="`service-${service.slug}-title`">
       <div class="service-hero__copy">
         <p class="eyebrow">Service / {{ service.shortTitle }}</p>
         <h1 :id="`service-${service.slug}-title`">
@@ -30,7 +47,7 @@ const emitContact = () => {
         <p>{{ service.intro }}</p>
         <div class="home-hero__actions">
           <button class="button button--dark" type="button" @click="emitContact">
-            Talk about this
+            Book a call
           </button>
           <a class="button button--line" href="/#services">
             Back to services
@@ -40,12 +57,11 @@ const emitContact = () => {
 
       <div class="service-hero__media">
         <img
-          v-image-reveal
           :src="service.image"
           :alt="`${service.title} service illustration`"
           :width="service.imageWidth"
           :height="service.imageHeight"
-          loading="eager"
+          loading="eager" fetchpriority="high"
           decoding="async"
         >
       </div>
@@ -54,7 +70,7 @@ const emitContact = () => {
     <section v-reveal class="section section--cream service-detail" aria-labelledby="service-outcomes-title">
       <div class="section-heading">
         <p class="eyebrow">What changes</p>
-        <h2 id="service-outcomes-title">The work should leave the business clearer, not just busier.</h2>
+        <h2 id="service-outcomes-title">{{ service.question }}</h2>
       </div>
 
       <div class="service-detail__grid">
@@ -126,14 +142,23 @@ const emitContact = () => {
         <h2 id="service-note-title">{{ service.proof }}</h2>
       </div>
       <div class="about-section__copy">
-        <p>
-          I keep the work close to the commercial reason it exists. That means understanding the workflow,
-          making the technical trade-offs visible, and shipping changes that people can actually use.
-        </p>
-        <p>
-          The same pattern runs through the whole MG service offer: clear direction, senior implementation,
-          and enough context to avoid creating a new mess while fixing the old one.
-        </p>
+        <p>{{ service.approach }}</p>
+        <p>{{ service.example }}</p>
+        <a v-if="service.project" class="text-link" :href="service.project.url">
+          {{ service.project.label }}
+        </a>
+        <nav v-if="specialistLinks.length" class="project-links" aria-label="Specialist support">
+          <p class="eyebrow">Specialist support</p>
+          <a v-for="page in specialistLinks" :key="page.slug" class="text-link" :href="'/' + page.slug">{{ page.title }}</a>
+        </nav>
+        <nav v-if="industryLinks.length" class="project-links" aria-label="Industry examples">
+          <p class="eyebrow">By industry</p>
+          <a v-for="item in industryLinks" :key="item.path" :href="item.path" class="text-link">{{ item.name }}</a>
+        </nav>
+        <nav v-if="initial.related?.length" class="project-links" aria-label="Related reading">
+          <p class="eyebrow">Related reading</p>
+          <a v-for="item in initial.related" :key="item.url" :href="item.url" class="text-link">{{ item.title }}</a>
+        </nav>
       </div>
     </section>
 
@@ -179,10 +204,8 @@ const emitContact = () => {
 
     <section v-reveal class="final-cta" aria-label="Start a conversation">
       <p class="eyebrow">Next step</p>
-      <h2>Want to see whether this is the right shape of help?</h2>
-      <button class="button button--dark" type="button" @click="emitContact">
-        Talk to Martin
-      </button>
+      <h2>{{ enquiry.prompt }}</h2>
+      <EnquiryActions :type="enquiry.type" />
     </section>
   </template>
 </template>

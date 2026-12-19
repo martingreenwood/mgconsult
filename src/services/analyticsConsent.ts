@@ -7,7 +7,7 @@ type StoredConsent = {
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][]
+    dataLayer?: unknown[]
     gtag?: (...args: unknown[]) => void
   }
 }
@@ -26,9 +26,9 @@ const isAnalyticsConsent = (value: unknown): value is AnalyticsConsent => (
 
 const ensureGtag = () => {
   window.dataLayer = window.dataLayer ?? []
-  window.gtag = window.gtag ?? ((...args: unknown[]) => {
-    window.dataLayer?.push(args)
-  })
+  window.gtag = window.gtag ?? function () {
+    window.dataLayer?.push(arguments)
+  }
 }
 
 const updateGoogleConsent = (status: AnalyticsConsent) => {
@@ -60,7 +60,8 @@ const removeAnalyticsCookies = () => {
 
 const loadAnalytics = () => {
   if (
-    localHosts.has(window.location.hostname)
+    getAnalyticsConsent() !== 'granted'
+    || localHosts.has(window.location.hostname)
     || document.querySelector(`script[data-analytics-id="${analyticsId}"]`)
   ) {
     return
@@ -159,4 +160,30 @@ export const initialiseAnalyticsConsent = () => {
   if (getAnalyticsConsent() === 'granted') {
     scheduleAnalytics()
   }
+}
+
+type ContactAction = 'booking_open' | 'booking_confirmed' | 'enquiry_sent' | 'email_click' | 'phone_click'
+
+// Only fixed action names reach GA. Never forward form values, links or booking details.
+export const trackContact = (action: ContactAction) => {
+  if (getAnalyticsConsent() !== 'granted' || localHosts.has(window.location.hostname)) return
+  try {
+    loadAnalytics()
+    if (action === 'enquiry_sent' || action === 'booking_confirmed') {
+      window.gtag?.('event', 'generate_lead', {
+        lead_source: action === 'enquiry_sent' ? 'contact_form' : 'discovery_call',
+      })
+    } else {
+      window.gtag?.('event', action)
+    }
+  } catch {
+    // A blocked analytics script must never change the result of an enquiry.
+  }
+}
+
+export const trackContactLink = (event: MouseEvent) => {
+  if (!(event.target instanceof Element)) return
+  const link = event.target.closest('a')
+  if (link?.protocol === 'mailto:') trackContact('email_click')
+  if (link?.protocol === 'tel:') trackContact('phone_click')
 }

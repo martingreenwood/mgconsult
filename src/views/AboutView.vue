@@ -37,7 +37,7 @@ const emitContact = () => {
 </script>
 
 <template>
-  <section v-reveal class="about-page-hero" aria-labelledby="about-page-title">
+  <section class="about-page-hero" aria-labelledby="about-page-title">
     <div class="about-page-hero__copy">
       <p class="eyebrow">About Martin Greenwood</p>
       <h1 id="about-page-title">A technical partner for businesses with digital systems that matter.</h1>
@@ -48,7 +48,7 @@ const emitContact = () => {
     </div>
 
     <div class="about-page-portrait">
-      <img v-image-reveal :src="martinGreenwoodImage" alt="Martin Greenwood" width="760" height="950" loading="eager" decoding="async">
+      <img :src="martinGreenwoodImage" alt="Martin Greenwood" width="760" height="950" loading="eager" fetchpriority="high" decoding="async">
     </div>
   </section>
 
@@ -69,9 +69,12 @@ const emitContact = () => {
         needs someone senior to make the next step clearer.
       </p>
       <p>
-        The aim is not to make technology feel impressive. It is to make the business easier to run, easier to explain,
-        and easier to improve.
+        At Barons Eden, now Hiddenwell, I worked in a two-person team building a Laravel and Vue booking
+        platform around ResortSuite. At Journey, I developed the WordPress site for PoB Hotels.
       </p>
+      <a class="text-link" href="/projects/hiddenwell-barons-eden">See the spa booking platform</a>
+      <a class="text-link" href="/projects/pride-of-brittan-hotels">Explore PoB Hotels</a>
+      <a class="text-link" href="/insights">Read my articles</a>
     </div>
   </section>
 

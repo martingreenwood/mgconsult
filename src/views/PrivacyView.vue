@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const lastUpdated = '8 September 2026'
+const lastUpdated = '19 December 2026'
 const emailAddress = 'hello@martingreenwood.com'
 
 const sections = [
@@ -13,7 +13,7 @@ const sections = [
   {
     title: 'Information collected',
     body: [
-      'When you contact Martin, the site may collect your name, email address, company name, project type, message, and any other details you choose to include.',
+      'When you contact Martin, the site may collect your name, email address, company name, project type, optional budget and timing, message, and any other details you choose to include.',
       'The site also processes basic technical information that browsers and servers normally send, such as IP address, device and browser information, pages visited, dates and times, referral information, and cookie or consent choices.',
     ],
   },
@@ -21,7 +21,7 @@ const sections = [
     title: 'How information is used',
     body: [
       'Personal information is used to respond to enquiries, arrange calls, understand the work you are asking about, provide consultancy services, protect the website, and keep simple business records.',
-      'Analytics information is used only to understand how the site is performing and which content is useful. Advertising storage, ad personalisation, and Google signals are disabled.',
+      'With your consent, Google Analytics records contact link clicks, calendar opens, confirmed calls and successful enquiries to help identify which pages lead to conversations. These events exclude your form answers and booking details. Advertising storage, ad personalisation, and Google signals are disabled.',
     ],
   },
   {
@@ -102,7 +102,7 @@ const coatSections = [
 </script>
 
 <template>
-  <section v-reveal class="privacy-hero" aria-labelledby="privacy-title">
+  <section class="privacy-hero" aria-labelledby="privacy-title">
     <div>
       <p class="eyebrow">Privacy</p>
       <h1 id="privacy-title">Privacy notice</h1>

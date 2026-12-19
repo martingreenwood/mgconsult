@@ -5,9 +5,9 @@
 export const baseUrl = 'https://martingreenwood.com'
 
 export const defaultSeo = {
-  title: 'Martin Greenwood | Senior Technical Partner for PHP, CMS & Systems Integration',
+  title: 'PHP, CMS & Systems Integration Consultant | Martin Greenwood',
   description:
-    'Independent senior technical partner for business-critical digital systems. PHP, CMS, and integration consultancy for rescue work, dashboards, booking flows, internal tools, and ongoing retainer support.',
+    'I help businesses fix PHP applications, build CMS websites and connect booking systems, payments and internal tools. Available for projects and ongoing support.',
   ogImage: `${baseUrl}/og-image.jpg`,
   ogImageWidth: 1200,
   ogImageHeight: 630,

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import EnquiryActions from '@/components/EnquiryActions.vue'
+import { caseStudies, projectServices } from '@/content/caseStudies'
+import { pageData } from '@/services/pageData'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useSeoMeta } from '@unhead/vue'
@@ -8,9 +11,11 @@ import { fetchProject } from '@/services/contentApi'
 import { renderMarkdown } from '@/utils/markdown'
 import { formatDisplayUrl } from '@/utils/url'
 
+const initial = pageData()
+
 const route = useRoute()
-const project = ref<ProjectDetail>()
-const isLoading = ref(true)
+const project = ref<ProjectDetail | undefined>(initial.project)
+const isLoading = ref(!project.value)
 const notFound = ref(false)
 
 const slug = computed(() => String(route.params.slug ?? ''))
@@ -42,13 +47,21 @@ const fallbackProject = (projectSlug: string): ProjectDetail | undefined => {
   }
 }
 
+let request = 0
 const loadProject = async () => {
+  const current = ++request
+  let failed = false
+  missing.value = false
   isLoading.value = true
   notFound.value = false
 
   try {
-    project.value = await fetchProject(slug.value)
+    const result = await fetchProject(slug.value)
+    if (current !== request) return
+    project.value = result
   } catch {
+    if (current !== request) return
+    failed = true
     project.value = fallbackProject(slug.value)
   }
 
@@ -56,14 +69,17 @@ const loadProject = async () => {
     notFound.value = true
   }
 
+  missing.value = notFound.value && !failed
   isLoading.value = false
 }
 
-const emitContact = () => {
-  window.dispatchEvent(new CustomEvent('open-contact-modal'))
-}
+const study = computed(() => caseStudies[slug.value])
+const focus = computed(() => study.value?.focus ?? 'advice')
+const service = computed(() => projectServices[focus.value])
 
+const missing = ref(false)
 useSeoMeta({
+  robots: computed(() => missing.value ? 'noindex, follow' : 'index, follow, max-image-preview:large'),
   title: computed(() => (
     project.value
       ? `${project.value.title} | Project | Martin Greenwood`
@@ -76,17 +92,17 @@ useSeoMeta({
       : 'Project | Martin Greenwood'
   )),
   ogDescription: computed(() => project.value?.intro ?? 'Selected project from Martin Greenwood.'),
-  ogImage: computed(() => project.value?.image),
+  ogImage: computed(() => project.value?.socialImage ?? project.value?.image),
   twitterTitle: computed(() => (
     project.value
       ? `${project.value.title} | Project | Martin Greenwood`
       : 'Project | Martin Greenwood'
   )),
   twitterDescription: computed(() => project.value?.intro ?? 'Selected project from Martin Greenwood.'),
-  twitterImage: computed(() => project.value?.image),
+  twitterImage: computed(() => project.value?.socialImage ?? project.value?.image),
 })
 
-onMounted(loadProject)
+if (!initial.project) onMounted(loadProject)
 
 watch(slug, loadProject)
 </script>
@@ -99,18 +115,18 @@ watch(slug, loadProject)
   <section v-else-if="notFound" class="project-detail-status">
     <p class="eyebrow">Project not found</p>
     <h1>This project is not in the archive yet.</h1>
-    <RouterLink class="button button--dark" to="/projects">
+    <a class="button button--dark" href="/projects">
       Back to projects
-    </RouterLink>
+    </a>
   </section>
 
   <template v-else-if="project">
     <article class="project-detail">
-      <header v-reveal class="project-detail-hero">
+      <header class="project-detail-hero">
         <div class="project-detail-hero__copy">
-          <RouterLink class="project-detail__back" to="/projects">
+          <a class="project-detail__back" href="/projects">
             Back to projects
-          </RouterLink>
+          </a>
           <div class="project-detail__terms" aria-label="Project types">
             <span v-for="label in projectLabels" :key="label" class="eyebrow">
               {{ label }}
@@ -122,7 +138,6 @@ watch(slug, loadProject)
 
         <div v-if="project.image" class="project-detail-hero__media">
           <img
-            v-image-reveal
             :src="project.image"
             :srcset="project.imageSrcset"
             sizes="(min-width: 1100px) 720px, calc(100vw - 32px)"
@@ -159,31 +174,27 @@ watch(slug, loadProject)
 
       <section class="project-detail-body section--cream">
         <div v-reveal class="project-detail-body__intro">
-          <p class="eyebrow">Overview</p>
+          <h2 class="eyebrow">Project highlights</h2>
+          <p v-if="study" class="highlight">{{ study.highlight }}</p>
+          <a class="text-link" :href="service.href">{{ service.label }}</a>
         </div>
 
-        <div v-reveal class="project-detail-body__content">
-          <div v-if="renderedContent" class="rich-text" v-html="renderedContent"></div>
-          <div v-else class="rich-text">
-            <p>
-              This archive entry is still being written up. The work sits in the MG project library
-              as a useful example of connected website, CMS and operational delivery.
-            </p>
-            <p>
-              If you want the detail behind this one, I can talk through the decisions, constraints
-              and useful bits that made the project work.
-            </p>
-          </div>
+        <div v-if="renderedContent" v-reveal class="project-detail-body__content">
+          <div class="rich-text" v-html="renderedContent"></div>
         </div>
+        <nav v-if="initial.related?.length" class="project-links" aria-label="Related projects">
+          <p class="eyebrow">Related projects</p>
+          <a v-for="item in initial.related" :key="item.url" class="text-link" :href="item.url">
+            {{ item.title }}
+          </a>
+        </nav>
       </section>
     </article>
 
     <section v-reveal class="final-cta" aria-label="Start a conversation">
       <p class="eyebrow">Next step</p>
-      <h2>Got a project that needs the same kind of calm technical ownership?</h2>
-      <button class="button button--dark" type="button" @click="emitContact">
-        Talk to Martin
-      </button>
+      <h2>{{ service.prompt }}</h2>
+      <EnquiryActions :type="focus" />
     </section>
   </template>
 </template>

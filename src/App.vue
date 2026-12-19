@@ -75,7 +75,7 @@ useSeoMeta({
     () => activeSeo.value.twitterDescription ?? activeSeo.value.description ?? defaultSeo.description,
   ),
   twitterImage: computed(() => activeSeo.value.twitterImage ?? activeSeo.value.ogImage ?? defaultSeo.ogImage),
-  robots: computed(() => activeSeo.value.robots),
+  robots: computed(() => activeSeo.value.robots ?? 'index, follow, max-image-preview:large'),
 })
 
 useHead({

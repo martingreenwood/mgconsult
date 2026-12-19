@@ -1,15 +1,6 @@
+import { industries, industryIndex } from '@/content/industries'
+import { specialisms } from '@/content/specialisms'
 import { createRouter, createWebHistory } from 'vue-router'
-import ButtonShowcase from '@/components/ButtonShowcase.vue'
-import AboutView from '@/views/AboutView.vue'
-import ContactView from '@/views/ContactView.vue'
-import HomeView from '@/views/HomeView.vue'
-import InsightView from '@/views/InsightView.vue'
-import InsightsView from '@/views/InsightsView.vue'
-import NotFound from '@/views/NotFound.vue'
-import PrivacyView from '@/views/PrivacyView.vue'
-import ProjectView from '@/views/ProjectView.vue'
-import ProjectsView from '@/views/ProjectsView.vue'
-import ServiceView from '@/views/ServiceView.vue'
 import { baseUrl, defaultSeo } from '@/config/seo'
 import { findServiceBySlug, services } from '@/content/services'
 
@@ -19,7 +10,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView,
+      component: () => import('@/views/HomeView.vue'),
       meta: {
         seo: {
           title: defaultSeo.title,
@@ -45,16 +36,43 @@ const router = createRouter({
       path: '/service',
       redirect: `/service/${services[0].slug}`,
     },
+    ...[industryIndex, ...industries].map((page) => ({
+      path: page.path,
+      name: page.path.slice(1),
+      component: () => import('@/views/IndustriesView.vue'),
+      meta: {
+        seo: {
+          title: page.title + ' | Martin Greenwood',
+          description: page.summary,
+          canonical: baseUrl + page.path,
+          ogType: 'website',
+        },
+      },
+    })),
+    ...specialisms.map((page) => ({
+      path: '/' + page.slug,
+      name: page.slug,
+      component: () => import('@/views/ServiceView.vue'),
+      meta: {
+        specialistSlug: page.slug,
+        seo: {
+          title: page.title + ' | Martin Greenwood',
+          description: page.summary,
+          canonical: baseUrl + '/' + page.slug,
+          ogType: 'website',
+        },
+      },
+    })),
     ...services.map((service) => ({
       path: `/service/${service.slug}`,
       name: `service-${service.slug}`,
-      component: ServiceView,
+      component: () => import('@/views/ServiceView.vue'),
       meta: {
         serviceSlug: service.slug,
         seo: {
-          title: `${service.title} | Martin Greenwood`,
+          title: `${service.searchTitle} | Martin Greenwood`,
           description: service.summary,
-          ogTitle: `${service.title} | Martin Greenwood`,
+          ogTitle: `${service.searchTitle} | Martin Greenwood`,
           ogDescription: service.summary,
           ogImage: defaultSeo.ogImage,
           ogImageWidth: defaultSeo.ogImageWidth,
@@ -64,7 +82,7 @@ const router = createRouter({
           ogLocale: defaultSeo.ogLocale,
           ogSiteName: defaultSeo.siteName,
           twitterCard: defaultSeo.twitterCard,
-          twitterTitle: `${service.title} | Martin Greenwood`,
+          twitterTitle: `${service.searchTitle} | Martin Greenwood`,
           twitterDescription: service.summary,
           twitterImage: defaultSeo.ogImage,
           canonical: `${baseUrl}/service/${service.slug}`,
@@ -82,13 +100,13 @@ const router = createRouter({
     {
       path: '/projects',
       name: 'projects',
-      component: ProjectsView,
+      component: () => import('@/views/ProjectsView.vue'),
       meta: {
         seo: {
-          title: 'Projects | Martin Greenwood',
+          title: 'Web Development & Integration Projects | Martin Greenwood',
           description:
             'Selected website, CMS, integration and digital operations projects from Martin Greenwood.',
-          ogTitle: 'Projects | Martin Greenwood',
+          ogTitle: 'Web Development & Integration Projects | Martin Greenwood',
           ogDescription:
             'Selected website, CMS, integration and digital operations projects from Martin Greenwood.',
           ogImage: defaultSeo.ogImage,
@@ -99,7 +117,7 @@ const router = createRouter({
           ogLocale: defaultSeo.ogLocale,
           ogSiteName: defaultSeo.siteName,
           twitterCard: defaultSeo.twitterCard,
-          twitterTitle: 'Projects | Martin Greenwood',
+          twitterTitle: 'Web Development & Integration Projects | Martin Greenwood',
           twitterDescription:
             'Selected website, CMS, integration and digital operations projects from Martin Greenwood.',
           twitterImage: defaultSeo.ogImage,
@@ -110,7 +128,7 @@ const router = createRouter({
     {
       path: '/projects/:slug',
       name: 'project-detail',
-      component: ProjectView,
+      component: () => import('@/views/ProjectView.vue'),
       meta: {
         seo: {
           title: 'Project | Martin Greenwood',
@@ -136,13 +154,13 @@ const router = createRouter({
     {
       path: '/about',
       name: 'about',
-      component: AboutView,
+      component: () => import('@/views/AboutView.vue'),
       meta: {
         seo: {
-          title: 'About | Martin Greenwood',
+          title: 'About Martin Greenwood | Independent Digital Consultant',
           description:
             'About Martin Greenwood, independent digital consultant for websites, CMS platforms, integrations and operational systems.',
-          ogTitle: 'About | Martin Greenwood',
+          ogTitle: 'About Martin Greenwood | Independent Digital Consultant',
           ogDescription:
             'About Martin Greenwood, independent digital consultant for websites, CMS platforms, integrations and operational systems.',
           ogImage: defaultSeo.ogImage,
@@ -153,7 +171,7 @@ const router = createRouter({
           ogLocale: defaultSeo.ogLocale,
           ogSiteName: defaultSeo.siteName,
           twitterCard: defaultSeo.twitterCard,
-          twitterTitle: 'About | Martin Greenwood',
+          twitterTitle: 'About Martin Greenwood | Independent Digital Consultant',
           twitterDescription:
             'About Martin Greenwood, independent digital consultant for websites, CMS platforms, integrations and operational systems.',
           twitterImage: defaultSeo.ogImage,
@@ -164,13 +182,13 @@ const router = createRouter({
     {
       path: '/insights',
       name: 'insights',
-      component: InsightsView,
+      component: () => import('@/views/InsightsView.vue'),
       meta: {
         seo: {
-          title: 'Insights | Martin Greenwood',
+          title: 'Web Development & Digital Consultancy Insights | Martin Greenwood',
           description:
             'Practical notes on better websites, calmer systems, CMS decisions and digital operations from Martin Greenwood.',
-          ogTitle: 'Insights | Martin Greenwood',
+          ogTitle: 'Web Development & Digital Consultancy Insights | Martin Greenwood',
           ogDescription:
             'Practical notes on better websites, calmer systems, CMS decisions and digital operations from Martin Greenwood.',
           ogImage: defaultSeo.ogImage,
@@ -181,7 +199,7 @@ const router = createRouter({
           ogLocale: defaultSeo.ogLocale,
           ogSiteName: defaultSeo.siteName,
           twitterCard: defaultSeo.twitterCard,
-          twitterTitle: 'Insights | Martin Greenwood',
+          twitterTitle: 'Web Development & Digital Consultancy Insights | Martin Greenwood',
           twitterDescription:
             'Practical notes on better websites, calmer systems, CMS decisions and digital operations from Martin Greenwood.',
           twitterImage: defaultSeo.ogImage,
@@ -192,7 +210,7 @@ const router = createRouter({
     {
       path: '/insights/:slug',
       name: 'insight-detail',
-      component: InsightView,
+      component: () => import('@/views/InsightView.vue'),
       meta: {
         seo: {
           title: 'Insight | Martin Greenwood',
@@ -216,9 +234,22 @@ const router = createRouter({
       },
     },
     {
+      path: '/book-a-call',
+      name: 'book-a-call',
+      component: () => import('@/views/BookingView.vue'),
+      meta: {
+        seo: {
+          title: 'Book a Discovery Call | Martin Greenwood',
+          description: 'Choose a time to talk directly with Martin Greenwood about your website, CMS, booking system or integration project.',
+          canonical: baseUrl + '/book-a-call',
+          ogType: 'website',
+        },
+      },
+    },
+    {
       path: '/contact',
       name: 'contact',
-      component: ContactView,
+      component: () => import('@/views/ContactView.vue'),
       meta: {
         seo: {
           title: 'Contact | Martin Greenwood',
@@ -246,7 +277,7 @@ const router = createRouter({
     {
       path: '/privacy',
       name: 'privacy',
-      component: PrivacyView,
+      component: () => import('@/views/PrivacyView.vue'),
       meta: {
         seo: {
           title: 'Privacy Notice | Martin Greenwood',
@@ -274,7 +305,7 @@ const router = createRouter({
     {
       path: '/showcase',
       name: 'showcase',
-      component: ButtonShowcase,
+      component: () => import('@/components/ButtonShowcase.vue'),
       meta: {
         seo: {
           title: 'BaseButton Showcase | Martin Greenwood',
@@ -300,7 +331,7 @@ const router = createRouter({
     {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
-      component: NotFound,
+      component: () => import('@/views/NotFound.vue'),
       meta: {
         seo: {
           title: '404 - Page Not Found | Martin Greenwood',

@@ -6,8 +6,9 @@ import {
   type AnalyticsConsent,
 } from '@/services/analyticsConsent'
 
-const isOpen = ref(getAnalyticsConsent() === null)
-const currentConsent = ref<AnalyticsConsent | null>(getAnalyticsConsent())
+// Match the build-time markup before applying this visitor's saved choice.
+const isOpen = ref(true)
+const currentConsent = ref<AnalyticsConsent | null>(null)
 
 const choose = (status: AnalyticsConsent) => {
   const shouldReload = status === 'denied' && currentConsent.value === 'granted'
@@ -27,6 +28,8 @@ const openSettings = () => {
 }
 
 onMounted(() => {
+  currentConsent.value = getAnalyticsConsent()
+  isOpen.value = currentConsent.value === null
   window.addEventListener('open-analytics-settings', openSettings)
 })
 

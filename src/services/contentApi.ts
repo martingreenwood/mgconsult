@@ -4,6 +4,7 @@ export type ContentCard = {
   intro: string
   url: string
   image?: string
+  socialImage?: string
   imageSrcset?: string
   imageWidth?: number
   imageHeight?: number
@@ -18,6 +19,9 @@ export type ProjectDetail = ContentCard & {
 }
 
 export type InsightDetail = ContentCard & {
+  publishedAt?: string
+  modifiedAt?: string
+  modifiedDate?: string
   content?: string
   date?: string
 }
@@ -89,7 +93,7 @@ type StatamicAsset =
     }>
 
 const apiBase = (import.meta.env.VITE_CONTENT_API_BASE_URL as string | undefined)
-  ?? (import.meta.env.DEV ? '/content-api' : 'https://api.martingreenwood.com')
+  ?? (import.meta.env.DEV && !import.meta.env.SSR ? '/content-api' : 'https://api.martingreenwood.com')
 
 const endpoints = {
   projects: '/api/collections/projects/entries',
@@ -166,6 +170,7 @@ const formatDate = (value?: string) => {
   return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
     month: 'short',
+    timeZone: 'UTC',
     year: 'numeric',
   }).format(date)
 }
@@ -240,6 +245,22 @@ const contentValue = (value?: StatamicContentValue): string | undefined => {
   )
 }
 
+const missingIntros: Record<string, string> = {
+  'how-to-plan-a-laravel-booking-integration':
+    'What to check before connecting Laravel to a booking engine, including temporary holds, payment timeouts and duplicate reservations.',
+  'how-much-does-a-hotel-website-cost':
+    'Compare two worked hotel website budgets and see how booking integrations, content migration and ongoing support affect the total.',
+  'why-spa-bookings-fall-through-at-checkout':
+    'Test your spa checkout for party pricing, treatment availability, vouchers and lost selections using a realistic booking for two.',
+  'one-of-the-best-uses-of-ai-right-now-isnt-building-websites-its-planning-them':
+    'How to use AI to plan a website, explore requirements and ask better questions before development starts.',
+  'ai-doesnt-replace-disco-very-it-makes-discovery-better':
+    'How AI can support digital discovery and help project teams get more from conversations with clients.',
+  'the-biggest-ai-mistake-developers-are-making':
+    'Martin Greenwood looks at a common mistake developers make with AI and how to rethink its role in software development.',
+  'the-elms-hotel': 'Explore Martin Greenwood’s website project for The Elms Hotel, part of his portfolio of hospitality and hotel websites.',
+}
+
 const normaliseEntry = (
   entry: StatamicEntry,
   collection: 'projects' | 'insights',
@@ -249,15 +270,18 @@ const normaliseEntry = (
   const projectTypes = collection === 'projects' ? taxonomyLabels(entry.project_type) : []
   const responsiveImage = collection === 'projects' ? responsiveProjectImage(entry) : undefined
   const image = responsiveImage?.src ?? imageUrl(entry)
+  const intro = (entry.excerpt ?? entry.intro ?? entry.summary)?.replace(/^A a /, 'A ')
 
   return {
     id: entry.id ?? slug,
-    title: entry.title ?? 'Untitled',
-    intro: entry.excerpt ?? entry.intro ?? entry.summary ?? (
-      collection === 'projects'
-        ? 'Selected project from the MG archive.'
-        : 'A practical note from the MG journal.'
-    ),
+    title: entry.title?.replace('Disco very', 'Discovery') ?? 'Untitled',
+    intro: slug === 'choom-invoicing' && intro?.includes('ticketing')
+      ? 'A Laravel invoicing platform for small teams to manage estimates, payments and client records in one workspace.'
+      : intro ?? missingIntros[slug] ?? (
+        collection === 'projects'
+          ? 'Selected project from the MG archive.'
+          : 'A practical note from the MG journal.'
+      ),
     url: entry.url ?? entry.permalink ?? `/${collection}/${slug}`,
     image,
     imageSrcset: responsiveImage?.srcset,
@@ -282,7 +306,15 @@ const normaliseProjectDetail = (entry: StatamicEntry, index = 0): ProjectDetail 
   }
 }
 
+const isoDay = (value?: string) => {
+  if (!value || !Number.isFinite(Date.parse(value))) return undefined
+  return new Date(value).toISOString().slice(0, 10)
+}
+
 const normaliseInsightDetail = (entry: StatamicEntry, index = 0): InsightDetail => {
+  const publishedAt = isoDay(entry.date)
+  const modified = isoDay(entry.updated_at)
+  const modifiedAt = publishedAt && modified && modified > publishedAt ? modified : undefined
   return {
     ...normaliseEntry(entry, 'insights', index),
     content: (
@@ -290,19 +322,22 @@ const normaliseInsightDetail = (entry: StatamicEntry, index = 0): InsightDetail 
       ?? contentValue(entry.markdown)
       ?? contentValue(entry.body)
     ),
-    date: formatDate(entry.date ?? entry.updated_at),
+    publishedAt,
+    modifiedAt,
+    date: formatDate(publishedAt),
+    modifiedDate: formatDate(modifiedAt),
   }
 }
 
-const normaliseEntries = (payload: unknown, collection: 'projects' | 'insights'): ContentCard[] => {
+const sortedEntries = (payload: unknown, collection: 'projects' | 'insights'): StatamicEntry[] => {
   const data = Array.isArray(payload)
     ? payload
     : Array.isArray((payload as { data?: unknown[] })?.data)
       ? (payload as { data: unknown[] }).data
       : []
 
-  const entries = [...data].sort((first, second) => {
-    if (collection !== 'projects') return 0
+  const entries = [...(data as StatamicEntry[])].sort((first, second) => {
+    if (collection === 'insights') return timestamp(second.date) - timestamp(first.date)
 
     const firstEntry = first as StatamicEntry
     const secondEntry = second as StatamicEntry
@@ -313,11 +348,17 @@ const normaliseEntries = (payload: unknown, collection: 'projects' | 'insights')
     )
   })
 
-  return entries.map((item, index) => normaliseEntry(item as StatamicEntry, collection, index))
+  return entries
 }
 
+export const normaliseDetails = (payload: unknown, collection: 'projects' | 'insights') =>
+  sortedEntries(payload, collection).map(collection === 'projects' ? normaliseProjectDetail : normaliseInsightDetail)
+
+const normaliseEntries = (payload: unknown, collection: 'projects' | 'insights'): ContentCard[] =>
+  sortedEntries(payload, collection).map((item, index) => normaliseEntry(item, collection, index))
+
 export const fetchContentCards = async (collection: 'projects' | 'insights', limit = 3): Promise<ContentCard[]> => {
-  const response = await fetch(`${apiBase}${endpoints[collection]}?limit=${limit}`)
+  const response = await fetch(`${apiBase}${endpoints[collection]}?limit=${collection === 'insights' ? 100 : limit}`)
 
   if (!response.ok) {
     throw new Error(`Unable to load ${collection}`)

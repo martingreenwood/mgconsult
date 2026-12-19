@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { industries, industryIndex } from '@/content/industries'
 import SiteLogo from '@/components/site/SiteLogo.vue'
 import { services } from '@/content/services'
 
 const isOpen = ref(false)
-const isServicesOpen = ref(false)
+const openMenu = ref<string | null>(null)
+const hoveredMenu = ref<string | null>(null)
+const expandedMenu = computed(() => openMenu.value ?? hoveredMenu.value)
 const bannerRef = ref<HTMLElement | null>(null)
 const primaryLogoRef = ref<HTMLElement | null>(null)
 const bannerOffset = ref(0)
@@ -22,6 +25,7 @@ const rightNav = [
   { label: 'Projects', href: '/projects' },
   { label: 'Insights', href: '/insights' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Book a call', href: '/book-a-call' },
 ]
 
 const currentPath = computed(() => route.path)
@@ -36,19 +40,40 @@ const isServicesActive = computed(() => (
   || (currentPath.value === '/' && route.hash === '#services')
 ))
 
-const isServiceActive = (slug: string) => currentPath.value === `/service/${slug}`
+const menus = [
+  {
+    id: 'services',
+    label: 'Services',
+    href: '/#services',
+    links: services.map(service => ({
+      href: '/service/' + service.slug, label: service.shortTitle, summary: service.summary,
+    })),
+  },
+  {
+    id: 'industries',
+    label: industryIndex.name,
+    href: industryIndex.path,
+    links: industries.map(item => ({ href: item.path, label: item.name, summary: item.summary })),
+  },
+]
+
+const menuActive = (id: string) => id === 'services' ? isServicesActive.value : isActivePath(industryIndex.path)
 
 const closeMenu = () => {
   isOpen.value = false
-  isServicesOpen.value = false
+  openMenu.value = null
+  hoveredMenu.value = null
 }
 
-const toggleServices = () => {
-  isServicesOpen.value = !isServicesOpen.value
+const leaveMenu = (event: FocusEvent) => {
+  const item = event.currentTarget as HTMLElement
+  if (!item.contains(event.relatedTarget as Node | null)) closeMenu()
 }
 
-const closeServices = () => {
-  isServicesOpen.value = false
+const dismissMenu = (event: KeyboardEvent) => {
+  closeMenu()
+  const item = event.currentTarget as HTMLElement
+  item.querySelector('button')?.focus()
 }
 
 const bannerScrollRatio = 0.58
@@ -141,42 +166,47 @@ onUnmounted(() => {
           {{ leftNav[0].label }}
         </a>
 
-        <div class="site-nav__item site-nav__item--services" @mouseleave="closeServices">
+        <div
+          v-for="menu in menus"
+          :key="menu.id"
+          class="site-nav__item"
+          @pointerenter="($event.pointerType === 'mouse') && (hoveredMenu = menu.id)"
+          @pointerleave="closeMenu"
+          @focusout="leaveMenu"
+          @keydown.esc="dismissMenu"
+        >
           <button
             type="button"
-            class="site-nav__services-trigger"
-            :class="{ 'is-active': isServicesActive }"
-            aria-haspopup="true"
-            :aria-expanded="isServicesOpen"
-            aria-controls="services-menu"
-            @click="toggleServices"
+            :class="{ 'is-active': menuActive(menu.id) }"
+            :aria-expanded="expandedMenu === menu.id"
+            :aria-controls="menu.id + '-menu'"
+            @click="openMenu === menu.id ? closeMenu() : (openMenu = menu.id)"
           >
-            Services
+            {{ menu.label }}
           </button>
           <div
-            id="services-menu"
+            :id="menu.id + '-menu'"
             class="site-nav__submenu"
-            :class="{ 'is-open': isServicesOpen }"
-            aria-label="Service pages"
+            :class="{ 'is-open': expandedMenu === menu.id }"
           >
             <a
-              v-for="service in services"
-              :key="service.slug"
-              :href="`/service/${service.slug}`"
-              :class="{ 'is-active': isServiceActive(service.slug) }"
-              :aria-current="isServiceActive(service.slug) ? 'page' : undefined"
+              v-for="item in menu.links"
+              :key="item.href"
+              :href="item.href"
+              :class="{ 'is-active': currentPath === item.href }"
+              :aria-current="currentPath === item.href ? 'page' : undefined"
               @click="closeMenu"
             >
-              <span>{{ service.shortTitle }}</span>
-              <small>{{ service.summary }}</small>
+              <span>{{ item.label }}</span>
+              <small>{{ item.summary }}</small>
             </a>
             <a
               class="site-nav__submenu-overview"
-              href="/#services"
-              :class="{ 'is-active': currentPath === '/' && route.hash === '#services' }"
+              :href="menu.href"
+              :aria-current="currentPath === menu.href ? 'page' : undefined"
               @click="closeMenu"
             >
-              <span>View all services</span>
+              <span>View all {{ menu.id }}</span>
             </a>
           </div>
         </div>
@@ -235,7 +265,7 @@ onUnmounted(() => {
       </button>
     </nav>
 
-    <div id="mobile-nav" class="site-mobile-nav" :class="{ 'is-open': isOpen }">
+    <div id="mobile-nav" :inert="!isOpen" class="site-mobile-nav" :class="{ 'is-open': isOpen }">
       <a
         :href="leftNav[0].href"
         :class="{ 'is-active': isActivePath(leftNav[0].href) }"
@@ -244,20 +274,22 @@ onUnmounted(() => {
       >
         {{ leftNav[0].label }}
       </a>
-      <a href="/#services" :class="{ 'is-active': isServicesActive }" @click="closeMenu">
-        Services
-      </a>
-      <a
-        v-for="service in services"
-        :key="service.slug"
-        class="site-mobile-nav__child"
-        :href="`/service/${service.slug}`"
-        :class="{ 'is-active': isServiceActive(service.slug) }"
-        :aria-current="isServiceActive(service.slug) ? 'page' : undefined"
-        @click="closeMenu"
-      >
-        {{ service.shortTitle }}
-      </a>
+      <template v-for="menu in menus" :key="menu.id">
+        <a :href="menu.href" :class="{ 'is-active': menuActive(menu.id) }" @click="closeMenu">
+          {{ menu.label }}
+        </a>
+        <a
+          v-for="item in menu.links"
+          :key="item.href"
+          class="site-mobile-nav__child"
+          :href="item.href"
+          :class="{ 'is-active': currentPath === item.href }"
+          :aria-current="currentPath === item.href ? 'page' : undefined"
+          @click="closeMenu"
+        >
+          {{ item.label }}
+        </a>
+      </template>
       <a
         :href="leftNav[1].href"
         :class="{ 'is-active': isActivePath(leftNav[1].href) }"

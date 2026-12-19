@@ -1,4 +1,4 @@
-import { createApp } from 'vue'
+import { createApp, createSSRApp } from 'vue'
 import { createHead } from '@unhead/vue/client'
 import { createPinia } from 'pinia'
 
@@ -6,13 +6,14 @@ import App from './App.vue'
 import { imageReveal } from './directives/imageReveal'
 import { reveal } from './directives/reveal'
 import router from './router'
-import { initialiseAnalyticsConsent } from './services/analyticsConsent'
+import { initialiseAnalyticsConsent, trackContactLink } from './services/analyticsConsent'
 
 import './assets/main.css'
 
 initialiseAnalyticsConsent()
+document.addEventListener('click', trackContactLink)
 
-const app = createApp(App)
+const app = document.getElementById('page-data') ? createSSRApp(App) : createApp(App)
 
 // Global error handler
 app.config.errorHandler = (err, instance, info) => {
@@ -48,4 +49,4 @@ app.use(router)
 app.directive('image-reveal', imageReveal)
 app.directive('reveal', reveal)
 
-app.mount('#app')
+router.isReady().then(() => app.mount('#app'))

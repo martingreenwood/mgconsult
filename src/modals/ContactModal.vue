@@ -27,8 +27,11 @@
 
             <!-- Choom Booking Widget -->
             <div v-if="currentStep !== 'success'" class="space-y-4">
+              <p v-if="widgetError" role="alert" class="pt-12 text-white">
+                The calendar couldn’t load. <a class="underline" href="/contact#enquiry">Send Martin a message instead.</a>
+              </p>
               <!-- Loading State -->
-              <div v-if="widgetLoading"
+              <div v-else-if="widgetLoading"
                 class="relative h-[600px] flex items-center justify-center bg-gray-50 dark:bg-dark-elevated rounded-lg">
                 <div class="text-center">
                   <div
@@ -40,7 +43,7 @@
 
               <!-- Choom booking widget container (script loads when modal opens) -->
               <div class="rounded-lg min-h-[600px]" :class="{ 'hidden': widgetLoading }">
-                <div id="choom-booking-widget" data-event-type-uuid="b04a60f0-8ec4-4ac8-bb0a-20cfe2379b3e"></div>
+                <div ref="widget" id="choom-booking-widget" data-event-type-uuid="b04a60f0-8ec4-4ac8-bb0a-20cfe2379b3e"></div>
               </div>
             </div>
 
@@ -150,6 +153,7 @@
 
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted, computed, nextTick } from 'vue'
+import { trackContact } from '@/services/analyticsConsent'
 import BaseButton from '@/components/BaseButton.vue'
 
 interface Props {
@@ -170,6 +174,7 @@ const bookingResult = ref<any>(null)
 const modalRef = ref<HTMLElement | null>(null)
 const closeButtonRef = ref<HTMLButtonElement | null>(null)
 const widgetLoading = ref(true)
+const widgetError = ref(false)
 
 const CHOOM_SCRIPT_URL = 'https://scheduling.choom.app/js/widget.js?v=1775112417'
 
@@ -181,6 +186,10 @@ const loadChoomScript = (onLoaded?: () => void) => {
   const script = document.createElement('script')
   script.src = CHOOM_SCRIPT_URL
   script.async = true
+  script.onerror = () => {
+    script.remove()
+    widgetError.value = true
+  }
   script.onload = () => onLoaded?.()
   document.head.appendChild(script)
 }
@@ -251,7 +260,19 @@ const setInitialFocus = async () => {
   }
 }
 
-// Choom or other booking-complete events can be listened for here if the widget exposes them
+// Choom replaces the widget contents on confirmation without emitting a callback.
+const widget = ref<HTMLElement | null>(null)
+watch(widget, (container, _, onCleanup) => {
+  if (!container) return
+  trackContact('booking_open')
+  const observer = new MutationObserver(() => {
+    if (!visible.value || container.querySelector('h3')?.textContent?.trim() !== '✓ Booking Confirmed!') return
+    observer.disconnect()
+    trackContact('booking_confirmed')
+  })
+  observer.observe(container, { childList: true, subtree: true })
+  onCleanup(() => observer.disconnect())
+})
 
 // Helper function to format booking time
 const formatBookingTime = (timeString: string) => {
@@ -274,6 +295,7 @@ const formatBookingTime = (timeString: string) => {
 // Manage body scroll when modal is open/closed, set focus, and load Choom script
 watch(visible, (isVisible) => {
   if (isVisible) {
+    widgetError.value = false
     document.body.classList.add('modal-open')
     setInitialFocus()
     loadChoomScript(() => {

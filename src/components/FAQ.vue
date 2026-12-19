@@ -6,6 +6,8 @@ type FAQ = {
   answer: string[]
 }
 
+const props = defineProps<{ questions?: FAQ[] }>()
+
 const activeFAQ = ref<number | null>(0)
 
 const faqs: FAQ[] = [
@@ -78,7 +80,7 @@ const emitContact = () => {
 
       <ul class="faq-list">
         <li
-          v-for="(faq, index) in faqs"
+          v-for="(faq, index) in props.questions ?? faqs"
           :key="faq.question"
           class="faq-item"
           :class="{ 'is-open': activeFAQ === index }"

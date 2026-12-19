@@ -1,0 +1,300 @@
+[
+  {
+    "id": "dadef99e-91d4-4182-9abf-7317cf6eb07c",
+    "title": "COAT Calendar Helper",
+    "intro": "A Chrome extension prototype that adds a structured meeting template directly to the Google Calendar event editor.",
+    "url": "/projects/coat-calendar-helper",
+    "image": "https://api.martingreenwood.com/assets/projects/coat.png?v=1790258296000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "Chrome Addon",
+    "projectTypes": [
+      "Chrome Addon"
+    ],
+    "content": "<p>I built COAT Calendar Helper to explore how a small browser extension could encourage better meeting preparation without asking people to adopt another tool.</p>\n<p>The extension adds an Add COAT template button to Google Calendar. Clicking it inserts four prompts into the event description:</p>\n<ul>\n<li>Context – Why is the meeting needed?</li>\n<li>Objective – What should it achieve?</li>\n<li>Agenda – What will be covered?</li>\n<li>Time – How long is required?</li>\n</ul>\n<p>I chose a Chrome extension because it allowed the feature to sit inside the existing Calendar event editor. A Google Workspace add-on would have placed it in a separate side panel, away from where people write their invitations.</p>\n<p>Google Calendar behaves as a single-page application, with event editors appearing and changing dynamically. The extension watches for these changes, identifies the description field and adds the template action when it is available.</p>\n<p>It also checks the existing description before making changes. Missing sections can be appended without duplicating content, while the action disappears once the full template is present.</p>\n<p>The extension includes a settings page where each heading and prompt can be changed. Users can also choose whether to preserve an existing description or replace it with the complete template.</p>\n<p>I added support for managed Chrome policies so an organisation can deploy a standard configuration through Google Admin Console. When settings are managed centrally, they become read-only for the user.</p>\n<p>I created automated browser tests with Playwright to cover template insertion, duplicate prevention, custom wording, replacement behaviour and organisation policy generation.<br />\nThe result is a working pilot that demonstrates how a focused browser extension can introduce a consistent meeting practice directly into an established workflow.</p>\n",
+    "date": "24 Sept 2026",
+    "websiteUrl": "https://chromewebstore.google.com/detail/glhibpfmimnfonancddpomlcfcaecnjn?utm_source=item-share-cb"
+  },
+  {
+    "id": "f1ea7ecb-2bd0-46f4-8a9a-ea385dccf22b",
+    "title": "Choom Invoicing",
+    "intro": "A Laravel invoicing platform for small teams to manage estimates, payments and client records in one workspace.",
+    "url": "/projects/choom-invoicing",
+    "image": "/assets/projects/choominv-800.webp?v=1782476149000",
+    "imageSrcset": "/assets/projects/choominv-480.webp?v=1782476149000 480w, /assets/projects/choominv-800.webp?v=1782476149000 800w, /assets/projects/choominv-1200.webp?v=1782476149000 1200w",
+    "imageWidth": 800,
+    "imageHeight": 450,
+    "eyebrow": "Laravel",
+    "projectTypes": [
+      "Laravel",
+      "React",
+      "API Development"
+    ],
+    "content": "<p>ChoomInv is a multi-tenant invoicing and business management platform built for freelancers, studios, and small teams that need more than a basic invoice generator. It brings clients, projects, estimates, invoices, payments, purchase orders, credit notes, reusable items, and business settings into one focused workspace.</p>\n<p><img src=\"/assets/projects/choom-inv1.png\" alt=\"\" /></p>\n<p>The app supports tenant-isolated workspaces, so each business has its own data, users, subscription state, and document history. Teams can manage clients and projects, build reusable item catalogues, create professional estimates and invoices, track payment status, record offline payments, and handle more advanced document workflows such as purchase orders, credit notes, recurring invoices, discounts, tips, and surcharges.</p>\n<p><img src=\"/assets/projects/choom-inv9.png\" alt=\"\" /></p>\n<p>ChoomInv also includes subscription-based plan limits and feature access, with Stripe/Cashier-backed billing support for Starter, Professional, and Premium tiers. This makes it possible to gate features such as recurring invoices, reporting, activity logs, custom branding, API access, credit notes, purchase orders, and premium payment options by plan.</p>\n<p><img src=\"/assets/projects/choom-inv8.png\" alt=\"\" /></p>\n<p>The product is designed around real operational use rather than a one-off document flow. A business can move from estimate to invoice, track outstanding balances, review overdue work, maintain client/project history, customise document defaults, and keep payment and billing information aligned across the workspace.</p>\n<p>Key capabilities include:</p>\n<ul>\n<li>Multi-tenant Laravel architecture with isolated tenant databases</li>\n<li>Client and project management</li>\n<li>Estimates, invoices, purchase orders, and credit notes</li>\n<li>Line items, reusable catalogue items, discounts, tax, tips, and surcharges</li>\n<li>Payment tracking with Stripe, PayPal, bank transfer, cash, cheque, and offline methods</li>\n<li>Recurring invoice support</li>\n<li>PDF-ready business document settings and branding options</li>\n<li>Team roles for owners, admins, and members</li>\n<li>Subscription plans, plan limits, and feature gating</li>\n<li>Activity/history tracking for document workflows</li>\n</ul>\n<p><img src=\"/assets/projects/choom-inv6.png\" alt=\"\" /></p>\n<p>Built with Laravel 12, React 19, Tailwind CSS 4, Laravel Cashier, Sanctum, and Stancl Tenancy, ChoomInv is structured as a SaaS-ready platform with room to grow from a simple invoicing tool into a fuller business operations product.</p>\n",
+    "date": "26 Jun 2026",
+    "websiteUrl": "https://invoicing.choom.app"
+  },
+  {
+    "id": "5eaf60e0-d584-440d-801e-8d7b87e59bee",
+    "title": "Choom Scheduling",
+    "intro": "A multi-tenant Laravel scheduling platform, to manage availability, bookings, calendar integrations, and client appointments",
+    "url": "/projects/choom-scheduling",
+    "image": "https://api.martingreenwood.com/assets/choom.jpg?v=1782572065000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "React",
+    "projectTypes": [
+      "React",
+      "Laravel",
+      "API Development"
+    ],
+    "content": "<p>Choom is a multi-tenant scheduling platform designed to help organizations manage bookings, availability, teams, and calendar integrations from one central system.</p>\n<p><img src=\"/assets/projects/choom-scheduling-calendar.png\" alt=\"\" /></p>\n<p>Built with Laravel and Inertia React, the app supports organization-based access control, customizable event types, recurring availability, date-specific overrides, external calendar connections, booking management, payments, webhooks, API access, analytics, and invitee contact tracking.</p>\n<p><img src=\"/assets/projects/cheeom-sched-avail.png\" alt=\"\" /></p>\n<p>The goal of Choom is to provide a flexible Calendly-style scheduling system for teams that need more control over their booking workflows, tenant data, integrations, and customer experience.</p>\n",
+    "date": "24 Jun 2026",
+    "websiteUrl": "https://scheduling.choom.app"
+  },
+  {
+    "id": "6fe95a12-7f8f-47bd-93a6-61d2e8c1bad0",
+    "title": "PoB Hotels",
+    "intro": "A custom WordPress website for PoB Hotels, developed while working agency-side at Journey to inspire discovery across a collection of more than 50 independent British hotels.",
+    "url": "/projects/pride-of-brittan-hotels",
+    "image": "https://api.martingreenwood.com/assets/screenshot-2024-11-03-at-10.01.50.png?v=1790336457000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "CMS",
+      "API Integration"
+    ],
+    "content": "<p><strong>Opening the door to discovery</strong></p>\n<p>Formerly Pride of Britain Hotels, PoB Hotels represents a carefully curated collection of independent city, countryside and coastal hotels across the British Isles.</p>\n<p>Working as part of the Journey team, I developed the new website as a central part of the brand’s repositioning, translating its distinctive visual identity into an interactive digital experience.</p>\n<p><strong>One platform, individual personalities</strong></p>\n<p>The challenge was to create a consistent experience without losing the individuality of each member hotel. Flexible content structures and reusable components support detailed hotel profiles, curated collections, destinations, experiences, special offers and editorial content.</p>\n<p>Hotel discovery sits at the heart of the platform, with search, filtering, mapping and trip-planning functionality helping visitors find properties that match the experience they are looking for.</p>\n<p><strong>Supporting direct bookings</strong></p>\n<p>Rather than imposing a single booking system across the collection, the website directs guests into each hotel’s own booking engine. This gives PoB a cohesive discovery platform while helping its independent members generate direct bookings.<br />\nThe wider experience also includes a gift voucher journey adapted for the collection, allowing vouchers to be purchased and redeemed across participating hotels.</p>\n<p><strong>Built for a growing collection</strong></p>\n<p>The finished platform gives PoB Hotels a distinctive digital identity and a flexible foundation for expanding its hotel collection, publishing inspirational content and supporting ongoing campaigns.</p>\n<p>Journey reports a 416% increase in website traffic, 650,000 new users and a 24% increase in return on advertising spend following the wider website and digital marketing partnership.</p>\n",
+    "date": "3 Nov 2025",
+    "websiteUrl": "https://pobhotels.com"
+  },
+  {
+    "id": "bc83b163-8724-42b6-ac8f-e273479512ab",
+    "title": "Luxury Lodges",
+    "intro": "A custom WordPress website for Luxury Lodges Residences, developed while working agency-side to showcase premium holiday homes across six UK resort destinations and generate qualified sales enquiries.",
+    "url": "/projects/luxury-lodges",
+    "image": "https://api.martingreenwood.com/assets/23-05-24_ryanwicks_luxurylodges_145.jpg?v=1790323875000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "Booking System"
+    ],
+    "content": "<p><strong>A premium property platform</strong></p>\n<p>Luxury Lodges Residences brings together a collection of luxury holiday homes across coastal and countryside resorts throughout the UK. While working at the agency behind the website, I helped develop the custom WordPress build, translating the supplied creative direction into a polished, content-rich property discovery experience.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://residences.luxurylodges.com"
+  },
+  {
+    "id": "e8cd6b0c-2a2e-4f37-8b5c-5d6aa73695d9",
+    "title": "Michels and Taylor",
+    "intro": "A custom WordPress website for hotel management and advisory specialists Michels & Taylor, developed while working agency-side to turn a complex corporate offering into a clear and credible digital experience.",
+    "url": "/projects/michels-and-taylor",
+    "image": "https://api.martingreenwood.com/assets/hero-image-scaled.jpg?v=1790324534000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "Corporate Website",
+      "Hospitality"
+    ],
+    "content": "<p><strong>Communicating specialist expertise</strong></p>\n<p>Michels &amp; Taylor provides hotel management, asset management and strategic advisory services to hotel owners and investors across the UK and Europe. The website needed to communicate this broad offering clearly while establishing the experience and credibility behind the business.</p>\n<p>While working agency-side, I helped develop a custom WordPress platform that translated the creative direction into a flexible, content-led corporate website.</p>\n<p><strong>A structured WordPress build</strong></p>\n<p>The custom build uses reusable page structures to present detailed service information without making the experience feel overwhelming. Dedicated content types support team profiles, client portfolios, testimonials, statistics, case studies and regularly published industry insights.</p>\n<p>Filtering helps visitors explore a substantial team and client portfolio, while related content connects services with the relevant specialists, proof points and supporting articles. This gives the internal team control over a growing content estate while maintaining consistency throughout the site.</p>\n<p><strong>Built to support credibility and growth</strong></p>\n<p>Clear navigation separates the company’s core disciplines while guiding hotel owners and investors towards the expertise most relevant to them. Client relationships, recognised hospitality brands and team experience are used throughout the journey to reinforce trust.</p>\n<p>The result is a scalable corporate platform that presents a specialist consultancy with clarity, supports ongoing publishing and makes a complex range of services easier to understand.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://michelsandtaylor.com"
+  },
+  {
+    "id": "9eb3ad6d-a884-40d5-a565-42b5d6b34aa0",
+    "title": "Middle Eight",
+    "intro": "A custom WordPress website for Middle Eight, a luxury lifestyle hotel in Covent Garden, developed while working agency-side to combine immersive brand storytelling with clear room, dining and event booking journeys.",
+    "url": "/projects/middle-eight",
+    "image": "https://api.martingreenwood.com/assets/middle-eight-suite-promise-3-1.jpg?v=1790326522000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "Hospitality"
+    ],
+    "content": "<p><strong>Translating the hotel experience online</strong></p>\n<p>Middle Eight is a luxury hotel shaped around music, culture and its Covent Garden location. The website needed to communicate that distinctive character while helping guests explore rooms, dining, live entertainment, private events and the surrounding area.<br />\nWhile working agency-side, I helped develop the custom WordPress platform that brought the creative direction to life across a rich, highly visual digital experience.</p>\n<p><strong>A flexible hospitality CMS</strong></p>\n<p>Custom content structures support rooms and suites, dining venues, offers, live events, event spaces, wellness content and local recommendations. Reusable components allow each section to feel expressive while maintaining consistency across the wider website.</p>\n<p>Room filtering helps guests compare accommodation by occupancy and bed size, while date-based event listings support the hotel’s changing programme of live entertainment. The CMS gives the content team flexibility to publish new offers, experiences and destination content as the hotel evolves.</p>\n<p><strong>Connecting discovery with booking</strong></p>\n<p>Clear calls to action connect visitors with the appropriate booking journeys for rooms, restaurant tables, live events and gift experiences. This allows the editorial website to remain visually engaging while supporting the hotel’s commercial priorities.</p>\n<p>The result is a flexible hospitality platform that captures the personality of Middle Eight, supports frequent content updates and provides a clear route from inspiration to booking.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://middleeight.com"
+  },
+  {
+    "id": "957d9eb0-bbdf-43a8-9276-e8d6bee9974c",
+    "title": "Seaham Hall",
+    "intro": "A custom WordPress website for Seaham Hall, a five-star coastal hotel and spa in County Durham, developed while working agency-side to connect rich destination storytelling with accommodation, dining and spa bookings.",
+    "url": "/projects/seaham-hall",
+    "image": "https://api.martingreenwood.com/assets/ada_seaham_hall_suite_1_i3d_7746-resized-copy.jpg?v=1790327017000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "Hospitality"
+    ],
+    "content": "<p>Bringing a luxury resort online</p>\n<p>Seaham Hall combines a Georgian country house, luxury suites, coastal lodges, destination dining and an award-winning spa. Its website needed to present these distinct experiences as one coherent resort while retaining the character and heritage of the property.</p>\n<p>While working agency-side, I helped develop the custom WordPress platform that translated the creative direction into a polished, image-led hospitality experience.</p>\n<p><strong>Flexible content for a varied offering</strong></p>\n<p>Custom content structures support suites, lodges, restaurants, spa experiences, treatments, special offers, events, editorial content and practical guest information. Reusable components allow the content team to build engaging pages while maintaining a consistent presentation across the website.</p>\n<p>Visitors can filter accommodation by features such as hot tubs, sea views and dog-friendly options. Offers can also be organised by category, making it easier to discover relevant stays, dining experiences and spa packages.</p>\n<p>**One route into every experience<br />\n**<br />\nA central booking journey directs visitors towards hotel stays, spa experiences and restaurant reservations. The website also connects with Seaham Hall’s external booking and voucher platforms, creating clear routes from inspiration to purchase.</p>\n<p>The result is a flexible hospitality platform that captures the atmosphere of the resort, supports frequent seasonal updates and brings several commercial experiences together within one consistent digital journey.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://seaham-hall.co.uk"
+  },
+  {
+    "id": "d0848048-f3fb-4336-9bf7-2db073a73980",
+    "title": "Villa Resorts",
+    "intro": "A custom WordPress platform for Villa Resorts, developed while working agency-side to bring a collection of luxury Maldivian resorts together within one immersive discovery and booking experience.",
+    "url": "/projects/villa-resorts",
+    "image": "https://api.martingreenwood.com/assets/villa-haven-two-bedroom-residence-with-two-beach-pools-at-sunset-large.jpg?v=1790327397000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "Hospitality"
+    ],
+    "content": "<p><strong>One platform, multiple resort identities</strong></p>\n<p>Villa Resorts is a collection of award-winning island resorts across the Maldives, each with its own location, character and guest experience. The website needed to communicate a consistent group identity while giving every resort space to tell its own story.</p>\n<p>While working agency-side, I helped develop the custom WordPress platform that translated the creative direction into a rich, highly visual travel experience.</p>\n<p>**Flexible multi-property content **</p>\n<p>Custom content structures support individual resorts, villas and residences, restaurants, wellness experiences, activities, offers, sustainability initiatives and newsroom content. Reusable components create consistency across the group while allowing each island to retain a distinctive visual and editorial identity.</p>\n<p>The platform also brings experiences from different properties into shared discovery journeys, helping visitors compare resorts and explore activities across the wider collection.</p>\n<p><strong>From inspiration to direct booking</strong></p>\n<p>A central booking journey allows visitors to select a resort, choose travel dates and enter guest details before continuing to availability. Offers and direct-booking benefits are incorporated throughout the experience, providing clear commercial routes without interrupting the destination-led storytelling.</p>\n<p>The result is a scalable hospitality platform that brings multiple international resort properties into one manageable CMS while connecting rich editorial content with direct booking.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://villaresorts.com"
+  },
+  {
+    "id": "4d40255e-4c44-475c-8900-8fd1afbeb35a",
+    "title": "Welcome Break",
+    "intro": "A custom WordPress website for Welcome Break, developed while working agency-side to help motorists find service areas, facilities, food brands and hotels across its nationwide location network.",
+    "url": "/projects/welcome-break",
+    "image": "https://api.martingreenwood.com/assets/travelling-for-leisure.jpg?v=1790328067000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "Location Finder",
+      "Travel & Transport"
+    ],
+    "content": "<p><strong>A practical platform for people on the move</strong></p>\n<p>Welcome Break operates more than 60 service areas and 30 hotels across the UK’s road and motorway network. Its website needed to combine national brand content with accurate, practical information for travellers making decisions during a journey.</p>\n<p>While working agency-side, I helped develop the custom WordPress platform that brings this large operational content estate into one accessible and easy-to-navigate experience.</p>\n<p><strong>A powerful location and journey finder</strong></p>\n<p>At the centre of the website is a journey planner that allows visitors to filter service areas by location, road and available brands. Structured location content provides addresses, opening hours, parking information, on-site brands, hotels and nearby transport connections.</p>\n<p>Individual facilities can be managed for each location, including EV charging, accessible toilets, Changing Places facilities, showers, Wi-Fi, caravan parking and pet-friendly areas. Reusable templates keep this information consistent across a substantial and frequently changing location network.</p>\n<p>**Supporting different road users **</p>\n<p>The website provides tailored content for leisure travellers, business users, hauliers and coach drivers, recognising that each group has different requirements. It also connects visitors with hotel bookings, loyalty initiatives, brand information and road-trip resources.</p>\n<p>User-controlled accessibility features include contrast options, adjustable text sizing, keyboard navigation and enhanced link highlighting.</p>\n<p>The result is a scalable multi-location platform that makes complex operational information easier to manage and gives travellers quick access to the details they need on the road.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://welcomebreak.co.uk"
+  },
+  {
+    "id": "b9c30e4b-5d5d-4641-82cb-39fd85510757",
+    "title": "Calcot Collection",
+    "intro": "A custom WordPress website for Calcot Collection, developed while working agency-side to bring three distinctive British hotels together under one digital family and connect visitors with the right property, booking and gifting journey.",
+    "url": "/projects/calcot-collection",
+    "image": "https://api.martingreenwood.com/assets/18_nov_calcot_collection_calcot-4.jpg?v=1790328201000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "Hospitality"
+    ],
+    "content": "<p><strong>A digital home for the collection</strong></p>\n<p>Calcot Collection brings together Calcot &amp; Spa, The Painswick and Lord Crewe Arms: three independent hotels with distinct locations, personalities and guest experiences.</p>\n<p>While working agency-side, I helped develop the custom WordPress website that presents the collection as a shared hospitality brand without losing the individuality of each property.</p>\n<p><strong>Connecting three distinct properties</strong></p>\n<p>The website acts as a central gateway into the collection, introducing each hotel through focused imagery and content before directing visitors to its dedicated website. Shared booking and gift-voucher routes make it easy to move from collection-level discovery into the relevant property journey.</p>\n<p>The WordPress build also supports group-wide information including sustainability, accessibility, press enquiries, contact details and careers. Structured content allows vacancies to be organised and filtered across the three hotels.</p>\n<p><strong>Supporting the wider brand</strong></p>\n<p>A collection-wide mailing list lets visitors choose which properties they want to hear from, helping the business manage relevant communications across multiple hotel brands.</p>\n<p>The result is a focused multi-property platform that gives Calcot Collection a clear group identity, supports shared corporate content and provides simple routes into each hotel’s individual digital experience.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://calcotcollection.co.uk"
+  },
+  {
+    "id": "c15c4dda-16b2-4fc4-b805-9ade7c6c784d",
+    "title": "Ellenborough Park",
+    "intro": "A custom WordPress website for Ellenborough Park, developed while working agency-side to showcase its five-star Cotswolds hotel, spa, dining and events while connecting guests with multiple booking journeys.",
+    "url": "/projects/ellenborough-park",
+    "image": "https://api.martingreenwood.com/assets/dji_0757-1.jpg?v=1790328296000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "Hospitality"
+    ],
+    "content": "<p><strong>Capturing a historic Cotswolds estate</strong></p>\n<p>Ellenborough Park is a five-star country house hotel set within 90 acres near Cheltenham. Its offering spans characterful accommodation, destination dining, spa experiences, weddings, private events and seasonal packages.</p>\n<p>While working agency-side, I helped develop the custom WordPress website that translated the creative direction into an elegant, image-led experience reflecting the property’s history and personality.</p>\n<p><strong>Content built around the guest experience</strong></p>\n<p>Custom content structures support rooms and suites, restaurants, spa facilities, treatments, offers, weddings, meeting spaces, events and editorial content. Flexible components allow the team to present everything from room features and direct-booking benefits to wedding capacities and seasonal experiences.</p>\n<p>Related offers can appear throughout the relevant accommodation, dining and spa journeys, helping guests discover additional experiences while keeping content centrally manageable.</p>\n<p><strong>Bringing multiple booking journeys together</strong></p>\n<p>A central booking interface connects visitors with the appropriate platform for hotel stays, restaurant reservations, afternoon tea, spa experiences and meeting enquiries. Gift vouchers and wedding brochure enquiries are also incorporated into the wider journey.</p>\n<p>The result is a flexible hospitality platform that balances evocative storytelling with practical information and clear commercial routes across every part of the estate.<br />\nRecommended tags</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://ellenboroughpark.com"
+  },
+  {
+    "id": "8c3aa819-6d50-441c-83a8-df9b581ecd0c",
+    "title": "Hiddenwell Headless Booking Platform",
+    "intro": "A custom spa booking platform built at Barons Eden, now Hiddenwell. As part of a two-person team, I developed substantial parts of the Laravel backend and Vue frontend, helped shape the product’s UI and UX, and integrated the modern experience with the legacy ResortSuite booking system.",
+    "url": "/projects/hiddenwell-barons-eden",
+    "image": "https://api.martingreenwood.com/assets/hoar-cross-hall.jpg?v=1790329145000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "Booking System",
+    "projectTypes": [
+      "Booking System",
+      "CMS",
+      "Laravel",
+      "Vue"
+    ],
+    "content": "<p><strong>Modernising a complex booking journey</strong></p>\n<p>Barons Eden operated destination spa properties including Hoar Cross Hall and Eden Hall, offering spa stays, day experiences, treatments, dining and gift cards.</p>\n<p>These products were managed through ResortSuite, an established SQL-backed booking system embedded within the business. The challenge was to create a modern customer journey around that infrastructure without replacing the operational platform behind it.</p>\n<p><strong>A decoupled Laravel and Vue platform</strong></p>\n<p>Working within a two-person development team, I helped build a decoupled application using Laravel and Vue.</p>\n<p>Laravel provided the backend application and integration layer around ResortSuite. I developed significant backend functionality for handling the data, application logic and customer journeys required by the new platform.</p>\n<p>Vue powered the interactive frontend, allowing the booking experience to be developed independently from the legacy interface. This separation gave us much greater control over the presentation and behaviour of the customer journey while continuing to use ResortSuite underneath.</p>\n<p><strong>Full-stack development and product design</strong></p>\n<p>My contribution covered both frontend and backend development, alongside substantial UI and UX work.</p>\n<p>I built much of the customer-facing Vue application and helped design its visual language, interaction patterns and progressive booking flow. Many of the interface concepts and journey decisions originated from my work on the project.</p>\n<p>On the backend, I developed Laravel functionality that connected the frontend experience with ResortSuite and supported the application’s booking logic. This required turning complex legacy data and rules into structures that could be presented clearly to customers.</p>\n<p><strong>One experience for multiple products</strong></p>\n<p>The platform supports booking journeys for spa stays, spa days, twilight experiences, treatments, dining and gift cards.</p>\n<p>Customers are guided through choosing a destination, selecting an experience, picking a date and setting their party size before viewing relevant availability and date-based pricing. A shared interface and cart bring these different product types into one coherent experience.</p>\n<p>The result was a purpose-built booking platform that placed a modern, brand-led experience over an established legacy system while giving the internal development team control across the full application stack.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://book.baronseden.com"
+  },
+  {
+    "id": "e9786c0b-4301-41f3-9c80-b8f2b755d627",
+    "title": "Beaverbrook",
+    "intro": "A custom WordPress website for Beaverbrook, developed while working agency-side at Journey to bring the estate’s accommodation, dining, spa and experiences together in one cohesive digital journey.",
+    "url": "/projects/beaverbrook",
+    "image": "https://api.martingreenwood.com/assets/the-pool-drone-2.jpg?v=1790330088000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "CMS",
+    "projectTypes": [
+      "CMS",
+      "WordPress",
+      "Hospitality"
+    ],
+    "content": "<p><strong>A digital expression of the estate</strong></p>\n<p>Beaverbrook is a luxury country house estate in the Surrey Hills, combining distinctive accommodation, restaurants, bars, wellness experiences and a rich heritage.</p>\n<p>As part of the team at Journey, I helped develop a custom WordPress website that translates the creative direction into a polished, content-rich experience while preserving the individual character of each part of the estate.</p>\n<p><strong>Flexible content across a complex offering</strong></p>\n<p>The site uses flexible content structures to support Beaverbrook’s rooms and suites, dining venues, spa treatments, packages, activities and editorial content.</p>\n<p>Reusable components provide consistency across the website while giving each venue and experience enough flexibility to retain its own visual identity and story.</p>\n<p><strong>Connecting discovery with booking</strong></p>\n<p>The website guides guests from inspiration through to the appropriate booking journey. Accommodation connects with SynXis, spa experiences with SpaBooker, gifts with WeAreGifted, and dining enquiries with venue-specific booking routes.</p>\n<p>The result is a flexible hospitality platform that balances Beaverbrook’s history and personality with clear, commercially focused customer journeys.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://beaverbrook.co.uk"
+  },
+  {
+    "id": "7255a6fb-7cb5-4f54-9b41-9b8e0f264058",
+    "title": "RBH Management",
+    "intro": "An award-recognised custom WordPress website for one of the UK’s leading hotel management companies, developed while working agency-side at Journey.",
+    "url": "/projects/rbh-management",
+    "image": "https://api.martingreenwood.com/assets/screenshot-2024-11-03-at-10.05.14.png?v=1790336286000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "CMS",
+      "Award-recognised Website"
+    ],
+    "content": "<p><strong>Repositioning a hospitality leader</strong></p>\n<p>RBH Hospitality Management operates a diverse portfolio of branded and independent hotels across the UK, working with hotel owners, investors and major international hospitality brands.</p>\n<p>While working at Journey, I helped develop a custom WordPress website that communicates the scale, expertise and personality of the business to a predominantly B2B audience.<br />\nMaking a complex business accessible</p>\n<p>The website brings together RBH’s management services, project expertise, hotel portfolio, people, company culture and industry insight within a clear and engaging content structure.</p>\n<p>Flexible WordPress components allow the RBH team to publish news, introduce team members, showcase partnerships and explain a broad range of services without compromising the consistency of the experience.</p>\n<p><strong>Designed around people and performance</strong></p>\n<p>The finished website balances corporate credibility with the warmth and energy of RBH’s culture. Strong photography, confident typography and considered interactions create a distinctive platform that feels appropriate for a people-focused hospitality business.</p>\n<p>The project was Highly Commended for Best Website at the 2023 Hotel Marketing Association Awards, with recognition for its creativity and its effective communication of the RBH brand.</p>\n",
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://rbhmanagement.com"
+  },
+  {
+    "id": "21b60a12-a416-4e36-9d68-14cbc9da8709",
+    "title": "The Elms Hotel",
+    "intro": "Explore Martin Greenwood’s website project for The Elms Hotel, part of his portfolio of hospitality and hotel websites.",
+    "url": "/projects/the-elms-hotel",
+    "image": "https://api.martingreenwood.com/assets/the-elms-reception-6889.jpg?v=1782306981000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "API Integration"
+    ],
+    "date": "3 Nov 2024",
+    "websiteUrl": "https://theelmshotel.co.uk"
+  },
+  {
+    "id": "dc80d1cd-3541-471e-aea0-ea3ae6e50e40",
+    "title": "Visit Kendal",
+    "intro": "A custom WordPress destination website bringing Kendal’s visitor information, local businesses and events together in one easy-to-manage platform.",
+    "url": "/projects/visit-kendal",
+    "image": "https://api.martingreenwood.com/assets/projects/visitkendal.webp?v=1790323722000",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "eyebrow": "WordPress",
+    "projectTypes": [
+      "WordPress",
+      "Tourism Website",
+      "Business Directory"
+    ],
+    "content": "<p><strong>A digital home for Kendal</strong></p>\n<p>Visit Kendal is the town’s official destination website, helping visitors discover where to eat, shop, stay and explore. The custom WordPress build organises a large and varied collection of content into a welcoming experience that supports both trip planning and local discovery.</p>\n<p><strong>More than a brochure website</strong></p>\n<p>The site combines editorial destination content with a searchable business directory, event listings, visitor guides, practical travel information and local articles. Visitors can search businesses by category or keyword, browse upcoming events and move easily between inspiration and useful planning information.<br />\nCustom submission forms allow local organisations to add businesses and events, including images, dates, venues, categories and accessibility information. Structured WordPress content and tailored templates make this information easier for the site’s small content team to manage and keep current.</p>\n<p><strong>Supporting visitors and local businesses</strong></p>\n<p>The finished platform serves two connected audiences. Visitors get a central place to explore Kendal and plan their time in the town, while independent businesses and event organisers gain a stronger route to visibility.</p>\n<p>The result is a flexible destination platform that brings together tourism, events, editorial content and a substantial local business directory within a consistent, custom-designed WordPress experience.</p>\n",
+    "date": "1 Jul 2017",
+    "websiteUrl": "https://visit-kendal.co.uk"
+  }
+]

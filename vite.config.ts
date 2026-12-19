@@ -50,7 +50,7 @@ const inlineCss = (): Plugin => ({
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
-    vue(),
+    vue({ template: { compilerOptions: { comments: false } } }),
     vueDevTools(),
     inlineCss(),
   ],
@@ -69,6 +69,7 @@ export default defineConfig({
     },
   },
   build: {
+    manifest: true,
     // Source maps for production debugging (set to false to disable)
     sourcemap: false,
 

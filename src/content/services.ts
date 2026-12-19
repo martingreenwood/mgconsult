@@ -15,7 +15,12 @@ export type Service = {
   tags: string[]
   outcomes: string[]
   work: string[]
+  searchTitle: string
+  question: string
   proof: string
+  approach: string
+  example: string
+  project?: { url: string; label: string }
   plans?: {
     name: string
     price: string
@@ -33,10 +38,12 @@ export const services: Service[] = [
     image: consultancyImage,
     imageWidth: 740,
     imageHeight: 740,
+    searchTitle: 'Digital Consultancy & Technical Discovery',
+    question: 'Which problem should you tackle first?',
     summary:
-      'Shape practical technical direction, prioritise the right work, and turn vague digital pressure into a plan the business can actually use.',
+      'I help teams assess websites, CMS platforms and connected systems, compare options and turn technical discovery into a practical delivery plan.',
     intro:
-      'Useful when the business knows something needs to change, but the route is tangled across websites, content, tooling, data and internal process. I help define the right technical direction, then stay close enough to the work that the advice survives delivery.',
+      'When a team asks for a new website, the underlying problem might be slow publishing, unreliable booking data or a supplier contract that limits what can change. I work with the people using those systems to find out which problem is costing you most.',
     tags: ['Discovery', 'Roadmaps', 'Technical direction'],
     outcomes: [
       'Clearer priorities for digital investment',
@@ -49,8 +56,12 @@ export const services: Service[] = [
       'Platform selection and architecture planning',
       'Delivery planning for internal teams or agency partners',
     ],
-    proof:
-      'The output is plain-English direction backed by technical judgement, not a slide deck that avoids the hard parts.',
+    proof: 'Start with the change your team keeps putting off.',
+    approach:
+      'I trace that change through the application, database and connected services. You get a plan that sets out what needs attention now, what can wait and where a small repair could save the cost of a rebuild.',
+    example:
+      'For a scheduling product, a useful test is whether changing staff availability also updates the slots customers can book. Choom Scheduling brings availability, appointments and calendar integrations together in Laravel.',
+    project: { url: '/projects/choom-scheduling', label: 'Explore Choom Scheduling in Laravel' },
   },
   {
     slug: 'websites-and-cms',
@@ -59,10 +70,12 @@ export const services: Service[] = [
     image: websitesImage,
     imageWidth: 820,
     imageHeight: 460,
+    searchTitle: 'Hotel Website Development & CMS',
+    question: 'Can guests find the right room, offer or spa day?',
     summary:
-      'Design and build performant marketing sites, headless content systems and Laravel-backed digital products with clear editorial control.',
+      'I build hotel and hospitality websites with clear booking routes and a CMS your team can use to update rooms, menus and offers.',
     intro:
-      'For businesses that need a sharper public website and a calmer content setup behind it. The work can include the front-end experience, Statamic or headless CMS architecture, Laravel foundations, integrations and the editorial model that keeps the site useful after launch.',
+      'I build websites for hotels, resorts and hospitality groups. Guests need to find the right stay and check availability. Your team needs to publish a seasonal offer or change a menu without waiting for a developer.',
     tags: ['Vue', 'Laravel', 'Statamic'],
     outcomes: [
       'A website that explains the business clearly and feels easier to trust',
@@ -75,8 +88,12 @@ export const services: Service[] = [
       'Content modelling, page builders and editorial workflows',
       'Performance, accessibility and deployment foundations',
     ],
-    proof:
-      'The goal is not just a nicer homepage. It is a web platform that makes the business easier to understand and easier to operate.',
+    proof: 'Give each offer a clear route to booking.',
+    approach:
+      'I map the steps from a search result to the booking engine. For a spa break, that means making the inclusions, dates and price clear before guests leave the website. I also set up the CMS so editors can reuse those details wherever the offer appears.',
+    example:
+      'While working agency-side, I developed a custom WordPress website for Seaham Hall. Guests can explore the hotel, restaurant and spa and choose the booking route for each.',
+    project: { url: '/projects/seaham-hall', label: 'See the Seaham Hall hotel website project' },
   },
   {
     slug: 'website-hosting-and-care',
@@ -85,10 +102,12 @@ export const services: Service[] = [
     image: hostingImage,
     imageWidth: 1305,
     imageHeight: 746,
+    searchTitle: 'UK WordPress Hosting & Website Care',
+    question: 'Who keeps your WordPress website up to date?',
     summary:
-      'Managed hosting from £250/year, with an optional care plan for updates, testing and ongoing website health.',
+      'UK managed hosting from £250 a year includes daily backups and monitoring. WordPress care at £600 a year adds tested updates and fixes.',
     intro:
-      'For organisations that want clear ownership after launch. Hosting keeps the site online, backed up and monitored. A care plan includes everything in hosting, then adds routine updates, testing and responsibility for fixing issues caused by those updates.',
+      'Choose managed hosting if your team already looks after WordPress updates. Choose the care plan if you want me to run the updates, check the site afterwards and fix any problems they cause.',
     tags: ['Hosting', 'Care plans', 'Monitoring'],
     outcomes: [
       'A clear difference between low-cost managed hosting and hands-on website maintenance',
@@ -116,8 +135,7 @@ export const services: Service[] = [
           'Server management',
           'Uptime monitoring',
         ],
-        note:
-          'Routine plugin updates are not included. Plugin attention is limited to security vulnerabilities, which keeps the package lean.',
+        note: 'Routine plugin updates are not included. Plugin attention is limited to security vulnerabilities, which keeps the package lean.',
       },
       {
         name: 'Website Care Plan',
@@ -135,12 +153,14 @@ export const services: Service[] = [
           'Priority support',
           'Small content changes by agreement',
         ],
-        note:
-          'The key difference: if an ACF update breaks a layout, the care plan includes fixing it.',
+        note: 'The key difference: if an ACF update breaks a layout, the care plan includes fixing it.',
       },
     ],
-    proof:
-      'Hosting and maintenance are not the same thing. One keeps the site running; the other keeps it healthy.',
+    proof: 'Decide who checks the site after an update.',
+    approach:
+      'Hosting covers the server, daily backups, monitoring and security patches. Your team remains responsible for routine plugin and theme updates.',
+    example:
+      'With the care plan, I handle those updates too. If a plugin update breaks the layout of a room page, for example, I investigate and fix it as part of the plan.',
   },
   {
     slug: 'systems-and-integrations',
@@ -149,10 +169,12 @@ export const services: Service[] = [
     image: integrationsImage,
     imageWidth: 1200,
     imageHeight: 840,
+    searchTitle: 'Booking System & API Integration',
+    question: 'What happens if a payment succeeds but the booking fails?',
     summary:
-      'Connect booking engines, CRMs, payment flows, dashboards and internal tools so the operational work feels less handmade.',
+      'I connect booking engines, payment providers and CRMs through APIs so hotel, spa and venue teams can track reservations and resolve failed bookings.',
     intro:
-      'A fit for teams with too many disconnected tools, repeated manual steps, brittle data flows or customer journeys that depend on invisible operational work. I design and build the glue so the system feels intentional rather than improvised.',
+      'I help hotels, spas and venues connect their websites to booking engines, payment providers and customer records. I start with the steps your team still handles by hand, from checking availability to chasing missing confirmations.',
     tags: ['APIs', 'Automation', 'Reporting'],
     outcomes: [
       'Cleaner handoffs between the tools the business already relies on',
@@ -165,8 +187,15 @@ export const services: Service[] = [
       'Dashboards, reporting and operational alerts',
       'Internal tools around existing platforms',
     ],
-    proof:
-      'Good integration work should feel quiet: reliable, observable and easy to recover when something outside your control changes.',
+    proof: 'Follow one reservation from enquiry to confirmation.',
+    approach:
+      'I map which system owns availability, where the payment is recorded and how staff can tell whether a reservation went through. Then I design the checks and alerts staff need to spot a mismatch before they retry a booking.',
+    example:
+      'At Barons Eden, now Hiddenwell, I worked in a two-person team on a spa booking platform. I built parts of the Laravel backend and Vue interface and connected the new booking journey to the existing ResortSuite system.',
+    project: {
+      url: '/projects/hiddenwell-barons-eden',
+      label: 'Explore the ResortSuite spa booking integration',
+    },
   },
 ]
 

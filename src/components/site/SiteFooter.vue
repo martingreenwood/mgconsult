@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { industries } from '@/content/industries'
 import SiteLogo from '@/components/site/SiteLogo.vue'
+import { specialisms } from '@/content/specialisms'
 import { services } from '@/content/services'
 
 defineEmits<{
@@ -40,12 +42,24 @@ const currentYear = new Date().getFullYear()
             <a href="/projects">Projects</a>
             <a href="/insights">Insights</a>
             <a href="/contact">Contact</a>
+            <a href="/book-a-call">Book a call</a>
           </div>
           <div>
             <p class="site-footer__link-heading">Services</p>
             <a v-for="service in services" :key="service.slug" :href="`/service/${service.slug}`">
               {{ service.shortTitle }}
             </a>
+          </div>
+          <div>
+            <p class="site-footer__link-heading">Specialist services</p>
+            <a v-for="page in specialisms" :key="page.slug" :href="'/' + page.slug">
+              {{ page.title }}
+            </a>
+          </div>
+          <div>
+            <p class="site-footer__link-heading">Industries</p>
+            <a v-for="item in industries" :key="item.path" :href="item.path">{{ item.name }}</a>
+            <a href="/industries">All industries</a>
           </div>
         </nav>
       </div>

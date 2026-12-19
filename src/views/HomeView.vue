@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { pageData } from '@/services/pageData'
 import { onMounted, ref } from 'vue'
 import type { ContentCard } from '@/services/contentApi'
 import { fetchContentCards } from '@/services/contentApi'
@@ -7,6 +8,8 @@ import { fallbackProjects } from '@/content/projects'
 import { services } from '@/content/services'
 import FAQ from '@/components/FAQ.vue'
 import martinGreenwoodImage from '@/assets/img/martin-greenwood.webp'
+
+const initial = pageData()
 
 const trustLogoModules = import.meta.glob('../assets/trust/*.svg', {
   eager: true,
@@ -55,10 +58,11 @@ const emitContact = () => {
   window.dispatchEvent(new CustomEvent('open-contact-modal'))
 }
 
-const insights = ref<ContentCard[]>(fallbackInsights)
-const recentProjects = ref<ContentCard[]>(fallbackProjects.slice(0, 6))
+const insights = ref<ContentCard[]>(initial.insights ?? fallbackInsights)
+const recentProjects = ref<ContentCard[]>(initial.projects ?? fallbackProjects.slice(0, 6))
 
 onMounted(async () => {
+  if (initial.path) return
   const [cmsProjects, cmsInsights] = await Promise.allSettled([
     fetchContentCards('projects', 24),
     fetchContentCards('insights', 3),
@@ -75,7 +79,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section v-reveal class="home-hero" aria-labelledby="home-hero-title">
+  <section class="home-hero" aria-labelledby="home-hero-title">
     <div class="home-hero__copy">
       <h1 id="home-hero-title">
         Your website development and integration partner
@@ -112,8 +116,7 @@ onMounted(async () => {
               :alt="`${logo.name} logo`"
               :width="logo.width"
               :height="logo.height"
-              :loading="logo.name === 'Eden Hall' ? 'eager' : 'lazy'"
-              :fetchpriority="logo.name === 'Eden Hall' ? 'high' : undefined"
+              loading="lazy"
               decoding="async"
             >
           </div>
@@ -261,6 +264,8 @@ onMounted(async () => {
           v-image-reveal
           class="recent-project-card__image"
           :src="insight.image"
+          :srcset="insight.imageSrcset"
+          sizes="(min-width: 1100px) 520px, calc(100vw - 32px)"
           :alt="insight.title"
           :width="insight.imageWidth"
           :height="insight.imageHeight"

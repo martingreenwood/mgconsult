@@ -1,16 +1,20 @@
 <script setup lang="ts">
+import { pageData } from '@/services/pageData'
 import { onMounted, ref } from 'vue'
 import { fallbackInsights } from '@/content/insights'
 import type { ContentCard } from '@/services/contentApi'
 import { fetchContentCards } from '@/services/contentApi'
 
-const insights = ref<ContentCard[]>(fallbackInsights)
+const initial = pageData()
+
+const insights = ref<ContentCard[]>(initial.insights ?? fallbackInsights)
 
 const emitContact = () => {
   window.dispatchEvent(new CustomEvent('open-contact-modal'))
 }
 
 onMounted(async () => {
+  if (initial.path) return
   const cmsInsights = await Promise.allSettled([
     fetchContentCards('insights', 24),
   ])
@@ -23,7 +27,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section v-reveal class="insights-page-hero" aria-labelledby="insights-page-title">
+  <section class="insights-page-hero" aria-labelledby="insights-page-title">
     <div class="insights-page-hero__inner">
       <h1 id="insights-page-title">Insights.</h1>
     </div>
@@ -55,6 +59,8 @@ onMounted(async () => {
               v-if="insight.image"
               v-image-reveal
               :src="insight.image"
+              :srcset="insight.imageSrcset"
+              sizes="(min-width: 1100px) 520px, calc(100vw - 32px)"
               :alt="insight.title"
               :width="insight.imageWidth"
               :height="insight.imageHeight"
