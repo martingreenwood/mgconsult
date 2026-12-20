@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
+import router from '@/router'
+import ContactReceivedView from '@/views/ContactReceivedView.vue'
 import ContactView from '@/views/ContactView.vue'
 import ContactModal from '@/modals/ContactModal.vue'
 import { submitContactForm } from '@/services/contactApi'
 import { trackContact } from '@/services/analyticsConsent'
 
+vi.mock('@/router', () => ({ default: { replace: vi.fn().mockResolvedValue(undefined) } }))
 vi.mock('@/services/contactApi', () => ({ submitContactForm: vi.fn() }))
 vi.mock('@/services/analyticsConsent', () => ({ trackContact: vi.fn() }))
 
@@ -41,6 +44,29 @@ describe('Contact conversions', () => {
       }),
     )
     expect(vi.mocked(trackContact).mock.calls).toEqual([['enquiry_sent']])
+    expect(router.replace).toHaveBeenCalledExactlyOnceWith('/contact/received')
+    wrapper.unmount()
+  })
+
+  it('does not count direct visits or reloads of the receipt as leads', () => {
+    history.replaceState({}, '', '/contact/received')
+    for (let visit = 0; visit < 2; visit++) {
+      const wrapper = mount(ContactReceivedView, { global: { stubs: { RouterLink: true } } })
+      expect(wrapper.get('h1').text()).toBe('Message received.')
+      wrapper.unmount()
+    }
+    expect(trackContact).not.toHaveBeenCalled()
+  })
+
+  it('confirms once inline if the receipt cannot load', async () => {
+    vi.mocked(router.replace).mockRejectedValueOnce(new Error('Offline'))
+    const wrapper = mount(ContactView, { global: { directives: { reveal: {} } } })
+    const form = wrapper.get('form')
+    await Promise.all([form.trigger('submit'), form.trigger('submit')])
+    await flushPromises()
+    expect(submitContactForm).toHaveBeenCalledTimes(1)
+    expect(trackContact).toHaveBeenCalledExactlyOnceWith('enquiry_sent')
+    expect(wrapper.get('[role=status]').text()).toContain('message has been sent')
     wrapper.unmount()
   })
 
@@ -49,6 +75,7 @@ describe('Contact conversions', () => {
     const wrapper = mount(ContactView, { global: { directives: { reveal: {} } } })
     await wrapper.get('form').trigger('submit')
     await flushPromises()
+    expect(router.replace).not.toHaveBeenCalled()
     expect(trackContact).not.toHaveBeenCalled()
     expect(wrapper.get('[role=status]').text()).toBe('Try again')
     wrapper.unmount()

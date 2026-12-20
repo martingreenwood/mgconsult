@@ -279,17 +279,21 @@ for (const [path, seo] of pages) {
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, dom.serialize())
 }
-// Retain the component showcase without listing it in the sitemap.
-await render('/showcase', {})
-document.title = router.currentRoute.value.meta.seo.title
-document.querySelector('meta[name="robots"]').content = 'noindex'
-document.querySelector('link[rel="canonical"]').href = baseUrl + '/showcase'
+// Build unlisted pages for direct visits without adding them to the sitemap.
 schema.remove()
 for (const tag of document.querySelectorAll(
   'meta[property], meta[name^="twitter:"], meta[name="description"]',
 ))
   tag.remove()
-await writeFile('dist/showcase.html', dom.serialize())
+for (const path of ['/showcase', '/contact/received']) {
+  await render(path, {})
+  document.title = router.currentRoute.value.meta.seo.title
+  document.querySelector('meta[name="robots"]').content = 'noindex'
+  document.querySelector('link[rel="canonical"]').href = baseUrl + path
+  const file = 'dist' + path + '.html'
+  await mkdir(dirname(file), { recursive: true })
+  await writeFile(file, dom.serialize())
+}
 
 // A standalone error response must stay a 404 even for a missing CMS slug.
 document.title = 'Page not found | Martin Greenwood'

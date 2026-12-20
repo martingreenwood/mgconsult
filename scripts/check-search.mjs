@@ -9,6 +9,10 @@ function checkTheme(document, path) {
 }
 
 const sitemap = new JSDOM(readFileSync('dist/sitemap.xml', 'utf8'), { contentType: 'text/xml' })
+const receipt = new JSDOM(readFileSync('dist/contact/received.html', 'utf8')).window.document
+assert.equal(receipt.querySelector('main h1').textContent, 'Message received.')
+assert.equal(receipt.querySelector('meta[name="robots"]').content, 'noindex')
+assert(!sitemap.window.document.documentElement.textContent.includes('/contact/received'))
 const titles = new Set()
 const descriptions = new Set()
 const locations = [...sitemap.window.document.querySelectorAll('loc')]

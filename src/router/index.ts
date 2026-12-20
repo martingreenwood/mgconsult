@@ -247,6 +247,19 @@ const router = createRouter({
       },
     },
     {
+      path: '/contact/received',
+      name: 'contact-received',
+      component: () => import('@/views/ContactReceivedView.vue'),
+      meta: {
+        seo: {
+          title: 'Message received | Martin Greenwood',
+          description: 'Thanks for getting in touch with Martin Greenwood.',
+          canonical: `${baseUrl}/contact/received`,
+          robots: 'noindex',
+        },
+      },
+    },
+    {
       path: '/contact',
       name: 'contact',
       component: () => import('@/views/ContactView.vue'),

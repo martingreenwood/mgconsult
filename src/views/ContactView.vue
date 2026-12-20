@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { enquiryQuestions, enquiryTypes, type Enquiry } from '@/content/enquiries'
+import router from '@/router'
 import { trackContact } from '@/services/analyticsConsent'
 import { submitContactForm } from '@/services/contactApi'
 
@@ -72,6 +73,9 @@ const submitForm = async () => {
 
     if (!form.website) trackContact('enquiry_sent')
     resetForm()
+    // Keep an inline receipt if the confirmation page fails to load.
+    const failed = await router.replace('/contact/received').catch(() => true)
+    if (!failed) return
     submitState.value = 'success'
     responseMessage.value = 'Thanks. Your message has been sent and I’ll reply as soon as I can.'
   } catch (error) {
